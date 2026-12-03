@@ -1,10 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Aman Parganiha — Blog</title>
+    <title>Aman Parganiha: Blog</title>
     <link>https://amanparganiha.github.io/blogs</link>
     <description>Thoughts on machine learning, data science, and building AI systems.</description>
     <language>en-us</language>
+    <item>
+      <title>The 9.9× Speed-Up That Didn't Survive a Fair Baseline</title>
+      <link>https://amanparganiha.github.io/blogs/the-speedup-that-didnt-survive-a-fair-baseline</link>
+      <guid isPermaLink="false">the-speedup-that-didnt-survive-a-fair-baseline</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>My thesis rebuilds selective decoding for streaming video captioning. An early result said 9.9× fewer decodes. A baseline that got the same pooling said otherwise.</description>
+    </item>
+    <item>
+      <title>mAP Said 0.995. The Corners Were Still 10 Pixels Off.</title>
+      <link>https://amanparganiha.github.io/blogs/map-said-0995-corners-were-off</link>
+      <guid isPermaLink="false">map-said-0995-corners-were-off</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>On a production vision system, the standard pose metric looked perfect while the robots needed millimetres. Here's the metric I chose checkpoints by instead, and why the framework's 'best' checkpoint wasn't.</description>
+    </item>
     <item>
       <title>Three Layers That Stop a RAG Agent From Hallucinating</title>
       <link>https://amanparganiha.github.io/blogs/grounding-rag-against-hallucination</link>
