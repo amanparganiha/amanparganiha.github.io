@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Pipeline: 1 camera, 2 pose model finds 4 corners per mould, 3 tracking and pixel-to-millimetre calibration, 4 trigger line sends a pulse with offsets and angle, 5 the line's PLC over EtherNet/IP, 6 the robots skim. A monitoring dashboard reads detections and robot feedback and never writes to the PLC.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1022"/>
+      <stop offset="1" stop-color="#070a16"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b7cf5"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" rx="24" fill="url(#bg)"/>
+  <text x="40" y="44" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="14" letter-spacing="5" fill="#8b7cf5">[ FROM CAMERA TO ROBOT ]</text>
+
+  <g font-family="'Segoe UI', 'Inter', system-ui, sans-serif">
+    <!-- row 1: left to right -->
+    <g>
+      <rect x="40" y="70" width="250" height="110" rx="16" fill="#131a36" stroke="#2c3466" stroke-width="2"/>
+      <circle cx="72" cy="102" r="14" fill="#7c6cf0"/>
+      <text x="72" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+      <text x="96" y="108" font-size="20" font-weight="600" fill="#eef0fa">Camera</text>
+      <text x="60" y="150" font-size="15" fill="#a3abd1">live frames from the line</text>
+    </g>
+    <g>
+      <rect x="355" y="70" width="250" height="110" rx="16" fill="#131a36" stroke="#2c3466" stroke-width="2"/>
+      <circle cx="387" cy="102" r="14" fill="#7c6cf0"/>
+      <text x="387" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+      <text x="411" y="108" font-size="20" font-weight="600" fill="#eef0fa">Pose model</text>
+      <text x="375" y="150" font-size="15" fill="#a3abd1">YOLO11s-pose, 4 corners</text>
+    </g>
+    <g>
+      <rect x="670" y="70" width="250" height="110" rx="16" fill="#131a36" stroke="#2c3466" stroke-width="2"/>
+      <circle cx="702" cy="102" r="14" fill="#7c6cf0"/>
+      <text x="702" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+      <text x="726" y="108" font-size="20" font-weight="600" fill="#eef0fa">Track + measure</text>
+      <text x="690" y="150" font-size="15" fill="#a3abd1">IDs, speed, pixels → mm</text>
+    </g>
+
+    <!-- row 2: right to left -->
+    <g>
+      <rect x="670" y="250" width="250" height="110" rx="16" fill="#131a36" stroke="#2c3466" stroke-width="2"/>
+      <circle cx="702" cy="282" r="14" fill="#7c6cf0"/>
+      <text x="702" y="287" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+      <text x="726" y="288" font-size="20" font-weight="600" fill="#eef0fa">Trigger line</text>
+      <text x="690" y="330" font-size="15" fill="#a3abd1">pulse, offsets, angle</text>
+    </g>
+    <g>
+      <rect x="355" y="250" width="250" height="110" rx="16" fill="#131a36" stroke="#2c3466" stroke-width="2"/>
+      <circle cx="387" cy="282" r="14" fill="#7c6cf0"/>
+      <text x="387" y="287" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+      <text x="411" y="288" font-size="20" font-weight="600" fill="#eef0fa">Line PLC</text>
+      <text x="375" y="330" font-size="15" fill="#a3abd1">EtherNet/IP + heartbeat</text>
+    </g>
+    <g>
+      <rect x="40" y="250" width="250" height="110" rx="16" fill="#131a36" stroke="#2c3466" stroke-width="2"/>
+      <circle cx="72" cy="282" r="14" fill="#7c6cf0"/>
+      <text x="72" y="287" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">6</text>
+      <text x="96" y="288" font-size="20" font-weight="600" fill="#eef0fa">Robots skim</text>
+      <text x="60" y="330" font-size="15" fill="#a3abd1">dross off each mould</text>
+    </g>
+
+    <!-- monitoring, off the control path -->
+    <rect x="40" y="430" width="880" height="90" rx="16" fill="#10152c" stroke="#3b4480" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="64" y="468" font-size="20" font-weight="600" fill="#eef0fa">Monitoring dashboard + admin panel</text>
+    <text x="64" y="498" font-size="15" fill="#a3abd1">FastAPI · SQLite · React/TypeScript · reads detections and robot feedback, never writes to the PLC</text>
+  </g>
+
+  <!-- arrows -->
+  <g fill="none" stroke="#8b7cf5" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M 292 125 L 351 125"/>
+    <path d="M 607 125 L 666 125"/>
+    <path d="M 795 182 L 795 246"/>
+    <path d="M 668 305 L 609 305"/>
+    <path d="M 353 305 L 294 305"/>
+  </g>
+  <path d="M 480 362 L 480 426" fill="none" stroke="#8b7cf5" stroke-width="2" stroke-dasharray="5 5" opacity="0.8" marker-end="url(#arrow)"/>
+  <text x="492" y="400" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="13" letter-spacing="2" fill="#8b7cf5">READ-ONLY</text>
+</svg>

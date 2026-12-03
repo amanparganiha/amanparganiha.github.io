@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "next-themes";
 import {
+  BookOpen,
   Download,
   FileText,
   FolderKanban,
@@ -82,24 +83,34 @@ const CommandPalette = () => {
         </CommandGroup>
         <CommandSeparator />
 
+        {/* Projects with a write-up open it directly (book icon). The case
+            studies themselves aren't imported here, so their text stays out
+            of the main bundle and loads with the case-study page. */}
         <CommandGroup heading="Projects">
           {projects.map((project) => (
             <CommandItem
               key={project.id}
-              value={`${project.title} ${project.categories.join(" ")}`}
+              value={`${project.title} ${project.categories.join(" ")}${
+                project.caseStudy ? " case study" : ""
+              }`}
               onSelect={() =>
                 run(() =>
                   navigate(
-                    // In-app demos (Air Canvas) go straight to the demo;
-                    // everything else opens its detail dialog via ?p=.
+                    // In-app demos (Air Canvas) go straight to the demo, projects
+                    // with a write-up open their case study, and everything else
+                    // opens its detail dialog via ?p=.
                     project.demo?.startsWith("/")
                       ? project.demo
-                      : `/projects?p=${project.id}`
+                      : project.caseStudy ?? `/projects?p=${project.id}`
                   )
                 )
               }
             >
-              <FolderKanban size={15} className="mr-2 shrink-0 text-muted-foreground" />
+              {project.caseStudy ? (
+                <BookOpen size={15} className="mr-2 shrink-0 text-muted-foreground" />
+              ) : (
+                <FolderKanban size={15} className="mr-2 shrink-0 text-muted-foreground" />
+              )}
               <span className="truncate">{project.title}</span>
             </CommandItem>
           ))}

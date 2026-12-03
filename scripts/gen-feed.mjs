@@ -1,4 +1,5 @@
-// Generates public/rss.xml and public/sitemap.xml from the markdown posts.
+// Generates public/rss.xml (from the markdown posts) and public/sitemap.xml
+// (static routes, posts and case studies).
 // Runs automatically before every build via the "prebuild" npm script.
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -8,6 +9,7 @@ import fm from "front-matter";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const POSTS_DIR = join(ROOT, "src", "content", "posts");
+const WORK_DIR = join(ROOT, "src", "content", "work");
 const PUBLIC_DIR = join(ROOT, "public");
 const SITE_URL = "https://amanparganiha.github.io";
 
@@ -57,7 +59,7 @@ const rssItems = posts
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Aman Parganiha — Blog</title>
+    <title>Aman Parganiha: Blog</title>
     <link>${SITE_URL}/blogs</link>
     <description>Thoughts on machine learning, data science, and building AI systems.</description>
     <language>en-us</language>
@@ -66,9 +68,24 @@ ${rssItems}
 </rss>
 `;
 
-const staticRoutes = ["/", "/resume", "/projects", "/open-source", "/blogs", "/contact"];
+// Case studies: src/content/work/<slug>.md is served at /work/<slug> (see caseStudies.ts).
+const caseStudySlugs = readdirSync(WORK_DIR)
+  .filter((f) => f.endsWith(".md") && f.toLowerCase() !== "readme.md")
+  .map((f) => f.replace(/\.md$/, ""))
+  .sort();
+
+const staticRoutes = [
+  "/",
+  "/resume",
+  "/projects",
+  "/projects/air-canvas",
+  "/open-source",
+  "/blogs",
+  "/contact",
+];
 const urls = [
   ...staticRoutes.map((r) => (r === "/" ? `${SITE_URL}/` : `${SITE_URL}${r}`)),
+  ...caseStudySlugs.map((slug) => `${SITE_URL}/work/${slug}`),
   ...posts.map((p) => blogUrl(p.slug)),
 ];
 
@@ -81,4 +98,6 @@ ${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}
 writeFileSync(join(PUBLIC_DIR, "rss.xml"), rss);
 writeFileSync(join(PUBLIC_DIR, "sitemap.xml"), sitemap);
 
-console.log(`gen-feed: wrote rss.xml and sitemap.xml (${posts.length} posts).`);
+console.log(
+  `gen-feed: wrote rss.xml and sitemap.xml (${posts.length} posts, ${caseStudySlugs.length} case studies).`
+);

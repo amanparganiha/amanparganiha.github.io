@@ -13,6 +13,7 @@ import Index from "./pages/Index";
 // ships the home chunk. VisionLab additionally defers its ~10 MB MediaPipe model.
 const Resume = lazy(() => import("./pages/Resume"));
 const Projects = lazy(() => import("./pages/Projects"));
+const CaseStudy = lazy(() => import("./pages/CaseStudy"));
 const Blogs = lazy(() => import("./pages/Blogs"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const OpenSource = lazy(() => import("./pages/OpenSource"));
@@ -47,6 +48,7 @@ const App = () => (
                   <Route path="/resume" element={<Resume />} />
                   <Route path="/projects" element={<Projects />} />
                   <Route path="/projects/air-canvas" element={<VisionLab />} />
+                  <Route path="/work/:slug" element={<CaseStudy />} />
                   <Route path="/blogs" element={<Blogs />} />
                   <Route path="/blogs/:slug" element={<BlogPost />} />
                   <Route path="/open-source" element={<OpenSource />} />

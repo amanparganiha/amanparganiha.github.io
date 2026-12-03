@@ -1,4 +1,5 @@
 import fm from "front-matter";
+import { computeReadTime, normalizeDate, slugFromPath } from "@/lib/markdown";
 
 export interface PostMeta {
   slug: string;
@@ -26,21 +27,6 @@ const modules = import.meta.glob("../content/posts/*.md", {
   import: "default",
   eager: true,
 }) as Record<string, string>;
-
-function slugFromPath(path: string): string {
-  return path.split("/").pop()!.replace(/\.md$/, "");
-}
-
-function computeReadTime(text: string): string {
-  const words = text.trim().split(/\s+/).filter(Boolean).length;
-  const minutes = Math.max(1, Math.round(words / 200));
-  return `${minutes} min`;
-}
-
-function normalizeDate(date: string | Date | undefined): string {
-  if (date instanceof Date) return date.toISOString().slice(0, 10);
-  return String(date ?? "");
-}
 
 const posts: Post[] = Object.entries(modules)
   // README.md lives in the folder for documentation — skip anything without frontmatter.
