@@ -51,6 +51,33 @@ export async function fetchPullRequests(limit = 30): Promise<PullRequest[]> {
   return data.items ?? [];
 }
 
+export interface ContributionDay {
+  date: string; // YYYY-MM-DD
+  count: number;
+  level: 0 | 1 | 2 | 3 | 4; // GitHub's own intensity bucket
+}
+
+export interface ContributionCalendar {
+  total: number;
+  days: ContributionDay[];
+}
+
+/**
+ * The last year of the contribution calendar (the green squares on a GitHub
+ * profile). GitHub has no unauthenticated API for it, so this reads a public
+ * mirror that serves it as JSON with open CORS.
+ */
+export async function fetchContributions(): Promise<ContributionCalendar> {
+  const data = await getJson<{
+    total?: { lastYear?: number };
+    contributions?: ContributionDay[];
+  }>(`https://github-contributions-api.jogruber.de/v4/${githubUsername}?y=last`);
+  const days = data.contributions ?? [];
+  if (days.length === 0) throw new Error("No contribution data");
+  const total = data.total?.lastYear ?? days.reduce((sum, d) => sum + d.count, 0);
+  return { total, days };
+}
+
 /** "owner/repo" derived from a repository_url like https://api.github.com/repos/owner/repo */
 export function repoFromUrl(repositoryUrl: string): string {
   return repositoryUrl.replace(`${API}/repos/`, "");
