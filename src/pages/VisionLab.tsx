@@ -539,8 +539,8 @@ const VisionLab = () => {
   return (
     <div className="py-16 md:py-24">
       <Seo
-        title="Air Canvas — Live Hand-Tracking Demo"
-        description="Draw in the air with your finger. A real-time computer-vision demo that runs entirely in your browser — no backend, no install."
+        title="Air Canvas: Live Hand-Tracking Demo"
+        description="Draw in the air with your finger. A real-time computer-vision demo that runs entirely in your browser, with no backend and no install."
         path="/projects/air-canvas"
       />
       <div className="mx-auto max-w-5xl px-6">
@@ -700,10 +700,10 @@ const VisionLab = () => {
         {/* How to use */}
         <FadeIn delay={0.2}>
           <div className="mt-8 grid gap-3 rounded-lg border border-border bg-muted/30 p-5 text-sm text-muted-foreground sm:grid-cols-2">
-            <p><span className="font-medium text-foreground">☝️ One finger (index)</span> — draw</p>
-            <p><span className="font-medium text-foreground">✌️ Two fingers (index + middle)</span> — move the cursor without drawing</p>
-            <p><span className="font-medium text-foreground">🎯 Hover a color</span> — pause on a palette band in move-mode to select it</p>
-            <p><span className="font-medium text-foreground">✊ Fist / 🖐️ open palm</span> — lift the pen</p>
+            <p><span className="font-medium text-foreground">☝️ One finger (index):</span> draw</p>
+            <p><span className="font-medium text-foreground">✌️ Two fingers (index + middle):</span> move the cursor without drawing</p>
+            <p><span className="font-medium text-foreground">🎯 Hover a color:</span> pause on a palette band in move-mode to select it</p>
+            <p><span className="font-medium text-foreground">✊ Fist / 🖐️ open palm:</span> lift the pen</p>
           </div>
         </FadeIn>
       </div>

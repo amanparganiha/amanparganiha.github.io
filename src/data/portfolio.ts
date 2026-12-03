@@ -1,16 +1,16 @@
 export const personalInfo = {
   name: "Aman Parganiha",
   title: "AI & Software Engineer",
-  tagline: "Building AI systems and scalable software that solve real-world problems.",
+  tagline: "AI & Software Engineer: production computer vision, LLM systems and ML research.",
   status: "Robotics Programming Intern @ Janyu Tech",
   heroHeadline: "I build AI systems that ship.",
   heroSub:
-    "AI & Software Engineer turning research-grade ML like RAG pipelines and multimodal models into production-ready software with clean, scalable architecture.",
+    "AI & Software Engineer. I've shipped a real-time vision system that runs 24/7 on an aluminium casting line, and I build LLM apps and research prototypes end to end.",
   photo: "/profile-480.webp",
   email: "aman.parganiha.16@gmail.com",
   location: "India",
   about:
-    "I'm an M.Tech CSE (AI/ML) student at IIIT Naya Raipur and a Robotics Programming Intern at Janyu Tech, where I own backend delivery for MyFactory OS, a manufacturing execution system for industrial-robotics production. I build LLM applications end to end RAG pipelines, agentic workflows, and prompt-to-app generation and my M.Tech thesis, LiveJEPA, explores real-time vision-language captioning. My focus is on clean software architecture and production-ready AI.",
+    "I'm an M.Tech CSE (AI/ML) student at IIIT Naya Raipur and a Robotics Programming Intern at Janyu Tech. There I built and deployed a real-time computer vision system that tracks moulds on an aluminium casting line and drives automated skimming; it replaced a physical sensor and runs live in production. I also build LLM applications end to end (RAG pipelines, agentic workflows, prompt-to-app generation), and my M.Tech thesis, LiveJEPA, rebuilds and stress-tests selective decoding for streaming video captioning. I care about evaluations that hold up and software that keeps running.",
 
   social: {
     github: "https://github.com/amanparganiha",
@@ -27,6 +27,8 @@ export interface Experience {
   period: string;
   description: string;
   highlights: string[];
+  /** Route of an in-depth case study on this site, e.g. "/work/<slug>". */
+  caseStudy?: string;
 }
 
 export const experiences: Experience[] = [
@@ -34,14 +36,31 @@ export const experiences: Experience[] = [
     role: "Robotics Programming Intern",
     company: "Janyu Tech",
     location: "Mumbai, Maharashtra",
-    period: "Aug 2026 — Present",
+    period: "Aug 2026 – Present",
     description:
-      "Own backend delivery on a two-person team building MyFactory OS, a Manufacturing Execution System (MES) for industrial-robotics production: an internal shop-floor job tracker plus a customer order-tracking portal.",
+      "Built and deployed a real-time computer vision system on a client's aluminium casting line that detects, localizes and tracks moulds on a moving conveyor to drive automated skimming. It replaced a physical sensor and runs live in production.",
     highlights: [
-      "Reviewed 12+ MES products (Siemens Opcenter, SAP ME, Tulip, Zetwerk) and wrote the technical scope; engineering leadership approved the build-vs-buy case and the MVP boundary.",
-      "Designed the relational schema and versioned REST API contract on FastAPI, SQLAlchemy 2.0, PostgreSQL 16, and Alembic: JWT role-based access, query-level tenant scoping, transactional stage advances behind QC gates, and an append-only audit log.",
-      "Packaged the API, PostgreSQL, MinIO, and the React/Vite frontend with Docker Compose, with hosts and credentials read from the environment for on-premise deployment.",
+      "Built the dataset from scratch (live capture, near-duplicate filtering, 600+ hand-labelled frames across lighting conditions) and trained a YOLO11s-pose keypoint model: 0 missed detections, 2.6 mm median position error and 0.8° angle error at 12 FPS. Chose checkpoints with a custom centre-error metric, because mAP50 (0.995) missed 10 px keypoint shifts.",
+      "Productionized the model for 24/7 use: homography pixel-to-mm calibration with drift checks, preflight checks with model SHA-256 verification, supervised auto-restart, health states and regression tests, with results streamed to the client's control system over EtherNet/IP.",
+      "Built a full-stack monitoring dashboard (FastAPI, SQLite, React/TypeScript) with live detections, production analytics and a secure admin panel (TOTP 2FA, audit logs), covered by 109 pytest and Playwright E2E tests.",
+      "Deployed on site with the client's engineering teams: diagnosed field failures (camera drop-outs, frame-rate contention, calibration faults) and analysed 195 production cycles to uncover a counting bug.",
+      "Also built backend services for MyFactory OS, the company's manufacturing execution system: PostgreSQL schema, REST API and Docker Compose packaging.",
     ],
+    caseStudy: "/work/mould-tracking-vision",
+  },
+  {
+    role: "Machine Learning Intern",
+    company: "FlyRank AI",
+    location: "Remote",
+    period: "Jul 2026 – Dec 2026",
+    description:
+      "Applied ML internship on search ranking and content discoverability, working with pseudonymized Google Search Console data from FlyRank's 79M-row warehouse, queried with DuckDB.",
+    highlights: [
+      "Built the pipeline end to end: problem framing, a data contract, labelling and leakage checks, including a planted leak that proves the harness catches one.",
+      "Compared a frozen rule-based baseline with Logistic Regression, a decision tree, Random Forests and Gradient Boosting under client-grouped cross-validation.",
+      "Pre-registered a sealed test month: the Random Forest lifted ROC AUC from 0.727 to 0.764, and the routed action playbook kept 94% of the rule's at-stake clicks while removing all 135 weak picks from the top 1,000.",
+    ],
+    caseStudy: "/work/ctr-opportunity-scoring",
   },
 ];
 
@@ -54,23 +73,23 @@ export interface Education {
   details?: string;
 }
 
-export const education = [
+export const education: Education[] = [
   {
     degree: "Master of Technology in Computer Science & Engineering (AI/ML)",
     school: "IIIT Naya Raipur",
-    period: "Aug 2025 — Aug 2027",
+    period: "Aug 2025 – Aug 2027",
     details: "CGPA: 8.0/10.0",
   },
   {
     degree: "Bachelor of Technology in Computer Science & Engineering",
     school: "Shri Shankaracharya Technical Campus Bhilai",
-    period: "Aug 2019 — Aug 2023",
+    period: "Aug 2019 – Aug 2023",
     details: "CGPA: 8.22/10.0",
   },
   {
-    degree: "Higher Secondary (Class 12th) — Science (Mathematics)",
+    degree: "Higher Secondary (Class 12th), Science (Mathematics)",
     school: "Shakuntala Vidyalaya",
-    period: "Mar 2017 — Mar 2018",
+    period: "Mar 2017 – Mar 2018",
     details: "Percentage: 88.8%",
   },
 ];
@@ -91,6 +110,16 @@ export const skillCategories = [
       "Vision-Language Models",
       "NLP",
       "Model Evaluation & Benchmarking",
+    ],
+  },
+  {
+    category: "Computer Vision",
+    skills: [
+      "Ultralytics YOLO (Detection, Pose/Keypoints)",
+      "OpenCV",
+      "Camera Calibration & Homography",
+      "Object Tracking",
+      "Real-Time Inference",
     ],
   },
   {
@@ -117,7 +146,11 @@ export const skillCategories = [
       "Alembic",
       "Drizzle ORM",
       "PostgreSQL",
-      "JWT Auth",
+      "SQLite",
+      "React",
+      "Vite",
+      "JWT/TOTP Auth",
+      "pytest",
       "Docker Compose",
       "AWS (EC2)",
       "MinIO/S3",
@@ -131,6 +164,7 @@ export const skillCategories = [
     skills: [
       "Pandas",
       "NumPy",
+      "DuckDB",
       "ETL Pipelines",
       "Dataset Curation",
       "Feature Engineering",
@@ -161,7 +195,7 @@ export interface Achievement {
 
 export const achievements: Achievement[] = [
   {
-    title: "GATE CSE — Top 7.8%",
+    title: "GATE CSE: Top 7.8%",
     detail:
       "Ranked in the top 7.8% of 210,000 candidates nationwide, securing M.Tech (AI/ML) admission at IIIT Naya Raipur.",
   },
@@ -179,7 +213,20 @@ export interface Certification {
   url?: string; // public verification / certificate link
 }
 
+// Newest first.
 export const certifications: Certification[] = [
+  {
+    name: "Machine Learning Internship Certificate",
+    issuer: "FlyRank AI",
+    date: "Dec 2026",
+    url: "https://internship.flyrank.ai/verify/FR-D11-DACF9-B47CA?first_name=AMAN",
+  },
+  {
+    name: "AI Fluency: Framework & Foundations",
+    issuer: "Anthropic Education",
+    date: "Jun 2026",
+    url: "https://verify.skilljar.com/c/tj5rdbjc45mf",
+  },
   {
     name: "Claude Code 101",
     issuer: "Anthropic Education",
@@ -195,15 +242,26 @@ export const certifications: Certification[] = [
   {
     name: "Dynamic Programming Camp",
     issuer: "AlgoUniversity",
+    date: "May 2026",
     url: "https://d3uam8jk4sa4y4.cloudfront.net/static/certificates/Dynamic_Programming_camp/aman-parganiha.png",
+  },
+  {
+    name: "Technology Job Simulation",
+    issuer: "Deloitte Australia (Forage)",
+    date: "Dec 2025",
+    url: "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_68eb4e199a5ed0f6bbc640af_1765782721374_completion_certificate.pdf",
   },
   {
     name: "5-Day AI Agents Intensive Course",
     issuer: "Google × Kaggle",
+    date: "Dec 2025",
+    url: "https://www.kaggle.com/certification/badges/amanparganiha/105",
   },
   {
     name: "Advanced Software Engineering Job Simulation",
-    issuer: "Walmart USA",
+    issuer: "Walmart USA (Forage)",
+    date: "Oct 2025",
+    url: "https://www.theforage.com/completion-certificates/prBZoAihniNijyD6d/oX6f9BbCL9kJDJzfg_prBZoAihniNijyD6d_68eb4e199a5ed0f6bbc640af_1760258326676_completion_certificate.pdf",
   },
 ];
 
@@ -231,29 +289,71 @@ export interface Project {
   categories: ProjectCategory[];
   techStack: string[];
   results: string;
+  /** Custom cover art. Without one, the card draws a themed cover. */
   image?: string;
   github?: string;
   demo?: string;
-  /** Shown in the "Selected projects" strip on the home page. */
+  /** A paper or written report, shown as a "Paper" button. */
+  paper?: string;
+  /** Route of an in-depth case study on this site, e.g. "/work/<slug>". */
+  caseStudy?: string;
+  /** Shown in the "Selected work" strip on the home page (three slots). */
   featured?: boolean;
-}
-
-/**
- * GitHub's auto-generated social-preview card for a repo (1200×600: repo
- * name, description, stars). Used as the default project thumbnail when no
- * custom image is set. Returns undefined for non-repo URLs.
- */
-export function githubSocialCard(githubUrl: string): string | undefined {
-  const m = githubUrl.match(/github\.com\/([^/]+)\/([^/#?]+)/);
-  return m ? `https://opengraph.githubassets.com/1/${m[1]}/${m[2]}` : undefined;
 }
 
 // Display order. Ids are stable (the command palette deep-links /projects?p=<id>),
 // so new projects take the next free id wherever they sit in the list.
 export const projects: Project[] = [
   {
+    id: "20",
+    title: "Real-Time Mould Tracking for Robotic Skimming",
+    description:
+      "Computer vision system that finds and tracks moulds on a moving casting-line conveyor and triggers robotic skimming. It replaced a physical sensor and runs live in production.",
+    longDescription:
+      "Client work at Janyu Tech on an aluminium casting line. A YOLO11s-pose model finds the four corners of every mould in each camera frame, tracking follows each mould along the conveyor, a homography calibration turns pixels into millimetres, and a camera trigger tells the robots when and where to skim. I built the dataset from scratch, chose checkpoints with a custom centre-error metric, hardened the software for 24/7 use, and built the monitoring dashboard and admin panel the plant uses.",
+    categories: ["Computer Vision", "Backend & Systems"],
+    techStack: [
+      "Python",
+      "PyTorch",
+      "Ultralytics YOLO11-pose",
+      "OpenCV",
+      "FastAPI",
+      "SQLite",
+      "React",
+      "TypeScript",
+    ],
+    results:
+      "0 missed detections on the test sets, 2.6 mm median position error and 0.8° angle error at 12 FPS, and 109 pytest and Playwright tests. The camera trigger replaced the line's physical sensor and runs live in production.",
+    image: "/thumbs/mould-vision.svg",
+    caseStudy: "/work/mould-tracking-vision",
+    featured: true,
+  },
+  {
+    id: "13",
+    title: "LiveJEPA: Selective Decoding for Streaming Video Captioning",
+    description:
+      "M.Tech thesis (in progress): rebuilds VL-JEPA's selective decoding from released models and stress-tests whether deciding when to caption really saves work.",
+    longDescription:
+      "VL-JEPA has no public code or weights, so I rebuilt its streaming pipeline from released parts: a frozen V-JEPA 2 video encoder, a 29.9M-parameter predictor I trained to map video into SONAR's sentence space, and a selective-decoding layer that runs the 1.37B-parameter text decoder only when the meaning of the stream shifts. I then tested the idea against fair baselines with paired significance tests. A FastAPI web demo captions a video file or a webcam live, and every number in the repo comes with the command that reproduces it.",
+    categories: ["Computer Vision", "Research"],
+    techStack: [
+      "Python",
+      "PyTorch",
+      "V-JEPA 2",
+      "SONAR",
+      "FastAPI",
+      "Vision-Language Models",
+    ],
+    results:
+      "Selective decoding saved decodes on clean, redundant streams (about 1.6× fewer on COIN steps and 2.5× on EgoExo4D keysteps) but not on dense ones. Against a fair pooled baseline, the gain on predicted streams came from averaging, not timing, so I replaced an earlier 9.9× headline with the corrected result. Predictor cosine rose from 0.667 to 0.846 with 9× more training clips.",
+    image: "/thumbs/livejepa.svg",
+    github: "https://github.com/amanparganiha/livejepa",
+    caseStudy: "/work/livejepa",
+    featured: true,
+  },
+  {
     id: "12",
-    title: "SayShip — Prompt-to-App Generation Platform",
+    title: "SayShip: Prompt-to-App Generation Platform",
     description:
       "Describe an app in plain English: SayShip plans it, streams the code file by file, and runs it in a sandboxed live preview with its own database-backed API.",
     longDescription:
@@ -274,6 +374,28 @@ export const projects: Project[] = [
     github: "https://github.com/amanparganiha/SayShip",
     demo: "https://say-ship--parganiha.replit.app",
     featured: true,
+  },
+  {
+    id: "21",
+    title: "CTR Opportunity Scoring: Which Pages to Fix First",
+    description:
+      "FlyRank AI internship capstone: finds search pages that get fewer clicks than their Google position should earn and routes each one to an action, tested on a sealed, pre-registered month.",
+    longDescription:
+      "Using pseudonymized Google Search Console data, I built one row per page per half-month: features from days 1 to 15, and a label from the rest of the month (CTR below the median for the page's position tier). A transparent rule, frozen before any model existed, was compared with a Random Forest on the same three inputs, chosen by client-grouped cross-validation. Everything was then frozen in a pre-registration file and run once on a sealed month. Leakage guards are asserted in the notebooks, including a planted leak that must push AUC to 1.0. The output is a routed action playbook (rewrite the title, improve ranking first, verify measurement, or monitor), framed as decision support, not a causal claim.",
+    categories: ["Data Science", "Research"],
+    techStack: [
+      "Python",
+      "scikit-learn",
+      "DuckDB",
+      "Pandas",
+      "Random Forest",
+      "Jupyter",
+    ],
+    results:
+      "On the sealed June 2026 month, the model ranked the whole list better than the rule (ROC AUC 0.764 vs 0.727; client-bootstrap gain +0.037 [+0.027, +0.053]) but tied it at the top of the queue. The playbook kept 94% of the rule's at-stake clicks while removing all 135 weak picks from the top 1,000.",
+    github: "https://github.com/amanparganiha/flyrank-ml-internship",
+    paper: "https://amanparganiha.github.io/flyrank-ml-internship/",
+    caseStudy: "/work/ctr-opportunity-scoring",
   },
   {
     id: "1",
@@ -297,7 +419,6 @@ export const projects: Project[] = [
       "Durable ingestion: parse, embed, and store steps retry independently, and every answer is grounded in retrieved, cited context.",
     github: "https://github.com/amanparganiha/Event-Driven-RAG-Agent",
     demo: "https://event-driven-rag-agent.streamlit.app/",
-    featured: true,
   },
   {
     id: "2",
@@ -318,30 +439,10 @@ export const projects: Project[] = [
       "Reached 97.9% binary / 93.8% multi-class accuracy on financial features; per-feature-set evaluation and leakage checks exposed an inflated multimodal result, which was discarded.",
     github: "https://github.com/amanparganiha/FDA-10-Multimodal-Credit-Risk-Analysis",
     demo: "https://multimodal-credit-risk-analysis.streamlit.app/",
-    featured: true,
-  },
-  {
-    id: "13",
-    title: "LiveJEPA — Real-Time Vision-Language Captioning",
-    description:
-      "M.Tech thesis (in progress): streaming video captioning built on Meta FAIR's VL-JEPA pipeline.",
-    longDescription:
-      "My M.Tech thesis, in progress. I'm reconstructing Meta FAIR's VL-JEPA pipeline for streaming video captioning: a frozen V-JEPA 2 video encoder with a lightweight predictor head aligned to the SONAR text-embedding space, evaluated on EgoExo4D.",
-    categories: ["Computer Vision", "Research"],
-    techStack: [
-      "Python",
-      "PyTorch",
-      "V-JEPA 2",
-      "SONAR",
-      "Vision-Language Models",
-    ],
-    results:
-      "In progress as my M.Tech thesis at IIIT Naya Raipur, with evaluation on EgoExo4D.",
-    image: "/thumbs/livejepa.svg",
   },
   {
     id: "14",
-    title: "DDPM from Scratch — Denoising Diffusion in PyTorch",
+    title: "DDPM from Scratch: Denoising Diffusion in PyTorch",
     description:
       "A Denoising Diffusion Probabilistic Model reimplemented from the paper, without any diffusion libraries.",
     longDescription:
@@ -360,7 +461,7 @@ export const projects: Project[] = [
   },
   {
     id: "3",
-    title: "GreenCloudRL — Meta-RL for Energy-Efficient Cloud Scheduling",
+    title: "GreenCloudRL: Meta-RL for Energy-Efficient Cloud Scheduling",
     description:
       "Hierarchical meta-RL scheduler with SHAP explainability that cut energy use by 14% on real Google and Alibaba cluster traces.",
     longDescription:
@@ -380,7 +481,7 @@ export const projects: Project[] = [
   },
   {
     id: "15",
-    title: "Keyway — AI-Personalized Password-Manager Onboarding",
+    title: "Keyway: AI-Personalized Password-Manager Onboarding",
     description:
       "Cross-device onboarding assistant that builds a personalized setup plan and syncs progress between web and iPhone in real time.",
     longDescription:
@@ -402,7 +503,7 @@ export const projects: Project[] = [
   },
   {
     id: "16",
-    title: "CampusBridge — Multi-Tenant School Platform API",
+    title: "CampusBridge: Multi-Tenant School Platform API",
     description:
       "Production-grade, multi-tenant REST API for schools, with three independent layers of tenant isolation.",
     longDescription:
@@ -419,20 +520,20 @@ export const projects: Project[] = [
       "Docker",
     ],
     results:
-      "Seats can't be oversold — a test fires 20 simultaneous enrollments at a 5-seat section and expects exactly 5 to succeed — and a suite aims every id-taking route at another school's records, expecting 404.",
+      "Seats can't be oversold: a test fires 20 simultaneous enrollments at a 5-seat section and expects exactly 5 to succeed, and a suite aims every id-taking route at another school's records, expecting 404.",
     github: "https://github.com/amanparganiha/CampusBridge",
   },
   {
     id: "10",
-    title: "Air Canvas — Real-Time Hand-Tracking Drawing",
+    title: "Air Canvas: Real-Time Hand-Tracking Drawing",
     description:
-      "Draw in the air with your finger — real-time hand tracking that runs entirely in the browser, no backend.",
+      "Draw in the air with your finger: real-time hand tracking that runs entirely in the browser, with no backend.",
     longDescription:
       "A live, fully client-side computer-vision demo. A MediaPipe hand-landmark model streams 21 keypoints per frame from the webcam; on top of it I built the finger-state detection, a gesture classifier (point to draw, two fingers to move, dwell on a palette band to switch color), a One-Euro filter that smooths fingertip jitter into clean strokes, and a DPR-aware multi-canvas pipeline (mirrored video + persistent paint layer + per-frame skeleton overlay) with eraser, undo, and PNG export. Runs at interactive frame rates via the WebGL delegate and ships as a lazy-loaded route so it never affects the rest of the site.",
     categories: ["Computer Vision"],
     techStack: ["TypeScript", "React", "MediaPipe", "WebGL", "Canvas API", "Computer Vision"],
     results:
-      "Runs in real time entirely in-browser with no server — try it live, no install required.",
+      "Runs in real time entirely in the browser with no server. Try it live, no install required.",
     image: "/thumbs/air-canvas.svg",
     demo: "/projects/air-canvas",
   },
@@ -440,7 +541,7 @@ export const projects: Project[] = [
     id: "17",
     title: "Schema-Aware Table Retrieval for Text-to-SQL",
     description:
-      "Ranks the database tables needed to answer a natural-language question — with no hosted LLM APIs anywhere in the pipeline.",
+      "Ranks the database tables needed to answer a natural-language question, with no hosted LLM APIs anywhere in the pipeline.",
     longDescription:
       "Given a natural-language question and a database schema, the system returns a ranked list of the tables needed to answer it. The schema uses legacy abbreviations (tbl_ord_hdr, pay_trn, rfnd_log), so naive BM25 over table names fails outright. The pipeline expands abbreviations, runs BM25 over separate title and body fields, optionally adds a local bge-small sentence-transformer, and fuses the scores with max-normalization rather than RRF so score gaps survive. A graph stage then adds bridge tables on shortest paths between retrieved tables, plus the lookup tables they reference along foreign keys.",
     categories: ["NLP"],
@@ -504,7 +605,7 @@ export const projects: Project[] = [
     description:
       "Stateless FastAPI service that helps recruiters find the right SHL assessments through a multi-turn conversation.",
     longDescription:
-      "A conversational recommender that clarifies vague requests, recommends assessments from a scraped SHL catalog, and supports refinement and comparison. Uses a single LLM call per turn (Groq) with full conversation history plus TF-IDF–retrieved candidates to classify intent as CLARIFY, RECOMMEND, COMPARE, or REFUSE. Hallucinations are defended in three layers — prompt constraints, JSON-mode enforcement, and server-side schema sanitization — so recommendations only ever reference real catalog items.",
+      "A conversational recommender that clarifies vague requests, recommends assessments from a scraped SHL catalog, and supports refinement and comparison. Uses a single LLM call per turn (Groq) with full conversation history plus TF-IDF–retrieved candidates to classify intent as CLARIFY, RECOMMEND, COMPARE, or REFUSE. Hallucinations are defended in three layers (prompt constraints, JSON-mode enforcement, and server-side schema sanitization), so recommendations only ever reference real catalog items.",
     categories: ["NLP", "Generative AI"],
     techStack: [
       "Python",
@@ -543,7 +644,7 @@ export const projects: Project[] = [
     description:
       "AI-powered tool that ranks resumes against a job description with match scores, strengths, gaps, and recommendations.",
     longDescription:
-      "A Streamlit application that evaluates multiple candidate resumes against a job description, ranking them by compatibility. Powered by OpenAI GPT-4o-mini, it produces structured output — a 0–100 match score, identified strengths and skill gaps, and actionable recommendations — for each candidate. Accepts TXT or PDF resumes, ships with a seven-resume demo dataset for instant testing, and exports ranked results to CSV.",
+      "A Streamlit application that evaluates multiple candidate resumes against a job description, ranking them by compatibility. Powered by OpenAI GPT-4o-mini, it produces structured output for each candidate: a 0–100 match score, identified strengths and skill gaps, and actionable recommendations. Accepts TXT or PDF resumes, ships with a seven-resume demo dataset for instant testing, and exports ranked results to CSV.",
     categories: ["NLP", "Generative AI"],
     techStack: [
       "Python",
@@ -577,7 +678,7 @@ export const projects: Project[] = [
   },
   {
     id: "5",
-    title: "Notify — AI Internship Automation Agent",
+    title: "Notify: AI Internship Automation Agent",
     description:
       "Multi-agent pipeline that discovers, ranks, and drafts emails for internships. Built for the Google AI Agents Intensive.",
     longDescription:
@@ -595,7 +696,7 @@ export const projects: Project[] = [
   },
   {
     id: "6",
-    title: "COSMOS: AI-Pompeii — Heritage Preservation",
+    title: "COSMOS: AI-Pompeii (Heritage Preservation)",
     description:
       "AI-driven heritage preservation and disaster-response system, built for the Google Gemini Vibe Coding Hackathon.",
     longDescription:
@@ -612,22 +713,22 @@ export const projects: Project[] = [
   },
   {
     id: "11",
-    title: "Role Prep Roadmaps — Learning Tracker",
+    title: "Role Prep Roadmaps: Learning Tracker",
     description:
       "Zero-dependency web app for tracking structured learning roadmaps, with curated AI/ML career tracks and interview resources.",
     longDescription:
-      "A self-contained roadmap tracker that ships as a single HTML file — no framework, no build step, no backend. It organizes five curated tracks (AI/ML Engineer, Computer Vision Engineer, Forward Deployed Engineer, Remote AI Career, and my VL-JEPA thesis) into roadmaps, interview prep, Q&A banks, and resource lists. Progress is checked off per item and persisted in localStorage, with a live completion bar, light/dark themes, and adjustable text size.",
+      "A self-contained roadmap tracker that ships as a single HTML file, with no framework, build step or backend. It organizes five curated tracks (AI/ML Engineer, Computer Vision Engineer, Forward Deployed Engineer, Remote AI Career, and my VL-JEPA thesis) into roadmaps, interview prep, Q&A banks, and resource lists. Progress is checked off per item and persisted in localStorage, with a live completion bar, light/dark themes, and adjustable text size.",
     categories: ["Tools"],
     techStack: ["HTML", "CSS", "JavaScript", "localStorage", "GitHub Pages"],
     results:
-      "Single-file app with zero dependencies — per-track progress persists locally across sessions.",
+      "Single-file app with zero dependencies; per-track progress persists locally across sessions.",
     github: "https://github.com/amanparganiha/Roadmaps",
     demo: "https://amanparganiha.github.io/Roadmaps/roadmaps/index.html",
   },
 ];
 
 
-// GitHub username — used for live activity (recent repos, contribution graph, PR feed).
+// GitHub username, used for live activity (recent repos, contribution graph, PR feed).
 export const githubUsername = "amanparganiha";
 
 export interface Contribution {
@@ -661,7 +762,7 @@ export const contributions: Contribution[] = [
   {
     repo: "jupyterlab/jupyterlab",
     url: "https://github.com/jupyterlab/jupyterlab/pull/18668",
-    title: "Add documentation about the Metadata Editor — Advanced Tools interface",
+    title: "Add documentation about the Metadata Editor (Advanced Tools interface)",
     description:
       "Authored new documentation explaining the Metadata Editor in JupyterLab's Advanced Tools panel. Approved by maintainers and merged.",
     status: "merged",

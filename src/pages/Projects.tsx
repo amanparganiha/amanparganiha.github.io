@@ -1,23 +1,19 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { ExternalLink, Github, Sparkles } from "lucide-react";
+import { BookOpen, ExternalLink, FileText, Github, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import FadeIn from "@/components/FadeIn";
+import ProjectCover from "@/components/ProjectCover";
 import Seo from "@/components/Seo";
 import {
-  githubSocialCard,
   projectCategories,
   projects,
   type Project,
   type ProjectCategory,
 } from "@/data/portfolio";
-
-/** Custom image first, then GitHub's auto-generated repo card. */
-const thumbnail = (p: Project) =>
-  p.image ?? (p.github ? githubSocialCard(p.github) : undefined);
 
 // A project can carry several labels, so it shows up under each of them.
 const filters: { label: "All" | ProjectCategory; count: number }[] = [
@@ -59,7 +55,7 @@ const Projects = () => {
     <div className="py-16 md:py-24">
       <Seo
         title="Projects"
-        description="ML/AI projects by Aman Parganiha — from research prototypes to production systems."
+        description="ML/AI projects by Aman Parganiha, from research prototypes to production systems."
         path="/projects"
       />
       <div className="mx-auto max-w-6xl px-6">
@@ -67,7 +63,7 @@ const Projects = () => {
           <h1 className="text-3xl md:text-4xl font-bold mb-4">Projects</h1>
           <p className="text-muted-foreground mb-8 max-w-xl">
             AI/ML systems, research, and production backends I've built. Filter by label to see
-            the work in each area.
+            the work in each area; projects marked "Case study" have a full write-up.
           </p>
         </FadeIn>
 
@@ -103,21 +99,21 @@ const Projects = () => {
                 className="group cursor-pointer hover:border-primary/30 transition-all hover:shadow-md h-full flex flex-col overflow-hidden"
                 onClick={() => setSelected(project)}
               >
-                {thumbnail(project) && (
-                  <div className="aspect-video overflow-hidden border-b border-border/50 bg-muted/30">
-                    <img
-                      src={thumbnail(project)}
-                      alt={`${project.title} preview`}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      onError={(e) => {
-                        // Hide the banner if the image can't load (e.g. a
-                        // repo went private) — the card still reads fine.
-                        e.currentTarget.parentElement!.style.display = "none";
-                      }}
-                    />
+                {/* Custom art where it exists, otherwise a drawn cover in the same style */}
+                <div className="aspect-video overflow-hidden border-b border-border/50 bg-[#04060c]">
+                  <div className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]">
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <ProjectCover project={project} />
+                    )}
                   </div>
-                )}
+                </div>
                 <CardHeader className="pb-3">
                   <div className="flex flex-wrap items-center gap-2 mb-2">
                     {project.categories.map((c) => (
@@ -125,6 +121,11 @@ const Projects = () => {
                         {c}
                       </Badge>
                     ))}
+                    {project.caseStudy && (
+                      <Badge variant="outline" className="w-fit text-xs gap-1">
+                        <BookOpen size={11} /> Case study
+                      </Badge>
+                    )}
                     {project.demo && (
                       <Badge className="w-fit text-xs gap-1">
                         <Sparkles size={11} /> Live
@@ -189,11 +190,30 @@ const Projects = () => {
                       ))}
                     </div>
                   </div>
-                  <div className="flex gap-2 pt-2">
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {selected.caseStudy && (
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          const to = selected.caseStudy!;
+                          setSelected(null);
+                          navigate(to);
+                        }}
+                      >
+                        <BookOpen size={14} className="mr-1" /> Read case study
+                      </Button>
+                    )}
                     {selected.github && (
                       <Button variant="outline" size="sm" asChild>
                         <a href={selected.github} target="_blank" rel="noopener noreferrer">
                           <Github size={14} className="mr-1" /> GitHub
+                        </a>
+                      </Button>
+                    )}
+                    {selected.paper && (
+                      <Button variant="outline" size="sm" asChild>
+                        <a href={selected.paper} target="_blank" rel="noopener noreferrer">
+                          <FileText size={14} className="mr-1" /> Paper
                         </a>
                       </Button>
                     )}

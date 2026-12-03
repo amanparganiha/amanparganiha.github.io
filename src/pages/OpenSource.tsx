@@ -75,7 +75,7 @@ const OpenSource = () => {
         <FadeIn>
           <h1 className="text-3xl md:text-4xl font-bold mb-4">Open Source</h1>
           <p className="text-muted-foreground mb-10 max-w-xl">
-            Contributions to the open-source ecosystem — featured work plus a live feed
+            Contributions to the open-source ecosystem: featured work plus a live feed
             of my pull requests across GitHub.
           </p>
         </FadeIn>
@@ -141,7 +141,7 @@ const OpenSource = () => {
             </div>
           ) : (
             <p className="text-sm text-muted-foreground">
-              No public pull requests yet — more contributions on the way.
+              No public pull requests yet. More contributions are on the way.
             </p>
           )}
         </section>

@@ -1,4 +1,13 @@
-import { Download, Briefcase, GraduationCap, Award, ExternalLink, Trophy } from "lucide-react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Download,
+  Briefcase,
+  GraduationCap,
+  Award,
+  ExternalLink,
+  Trophy,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import FadeIn from "@/components/FadeIn";
@@ -64,6 +73,14 @@ const Resume = () => {
                         </li>
                       ))}
                     </ul>
+                  )}
+                  {exp.caseStudy && (
+                    <Link
+                      to={exp.caseStudy}
+                      className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                    >
+                      Read the case study <ArrowRight size={14} />
+                    </Link>
                   )}
                 </div>
               </FadeIn>
@@ -135,7 +152,7 @@ const Resume = () => {
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span className="font-medium text-foreground">{item.title}</span>
                     {item.detail && (
-                      <span className="text-muted-foreground">— {item.detail}</span>
+                      <span className="basis-full text-muted-foreground">{item.detail}</span>
                     )}
                     {item.url && (
                       <a
@@ -170,7 +187,7 @@ const Resume = () => {
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span className="font-medium text-foreground">{cert.name}</span>
                     <span className="text-muted-foreground">
-                      — {cert.issuer}
+                      · {cert.issuer}
                       {cert.date ? ` · ${cert.date}` : ""}
                     </span>
                     {cert.url && (
