@@ -1,9 +1,10 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import frontmatter from "./scripts/frontmatter-plugin";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [frontmatter(), react()],
   test: {
     environment: "jsdom",
     globals: true,

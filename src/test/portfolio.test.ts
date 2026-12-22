@@ -32,8 +32,14 @@ describe("projects data", () => {
     }
   });
 
-  it("features at most three projects (the home page has three slots)", () => {
-    expect(projects.filter((p) => p.featured).length).toBeLessThanOrEqual(3);
+  it("gives every home page project a headline number and somewhere to go", () => {
+    const selected = projects.filter((p) => p.headline);
+    expect(selected.length).toBeGreaterThanOrEqual(4);
+    for (const p of selected) {
+      expect(p.headline!.value).toMatch(/\d/);
+      expect(p.headline!.label).not.toBe("");
+      expect(p.caseStudy ?? p.demo ?? p.github, `${p.title} needs a link`).toBeTruthy();
+    }
   });
 });
 

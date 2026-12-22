@@ -11,15 +11,9 @@ const PITCH = CELL + GAP;
 const LEFT = 30; // room for weekday labels
 const TOP = 18; // room for month labels
 
-// One hue, getting stronger with the count (GitHub's 0-4 levels). Level 0 is a
-// neutral step off the card, so "no activity" recedes instead of competing.
-const levelFill = [
-  "hsl(var(--muted))",
-  "hsl(var(--primary) / 0.3)",
-  "hsl(var(--primary) / 0.5)",
-  "hsl(var(--primary) / 0.75)",
-  "hsl(var(--primary))",
-];
+// Ink getting stronger with the count (GitHub's 0-4 levels). Level 0 is a
+// faint step off the panel, so "no activity" recedes instead of competing.
+const levelFill = [0.09, 0.3, 0.5, 0.74, 1].map((a) => `hsl(var(--ink) / ${a})`);
 
 const parseDay = (date: string) => new Date(`${date}T00:00:00Z`);
 
@@ -33,6 +27,11 @@ const dayLabel = (date: string) =>
   });
 
 const plural = (n: number) => `${n.toLocaleString("en-US")} contribution${n === 1 ? "" : "s"}`;
+
+/** On phones the calendar is wider than the screen: start at the latest weeks. */
+const showLatest = (el: HTMLDivElement | null) => {
+  if (el) el.scrollLeft = el.scrollWidth;
+};
 
 const ContributionHeatmap = () => {
   const { data, isLoading, isError } = useQuery({
@@ -78,8 +77,8 @@ const ContributionHeatmap = () => {
     return { cells, weeks, months, byMonth: Array.from(byMonth) };
   }, [data]);
 
-  if (isError) return null; // the rest of the section still renders
-  if (isLoading || !data || !layout) return <Skeleton className="h-40 rounded-lg" />;
+  if (isError) return <p>GitHub didn't return the contribution calendar just now. Reload the page to try again.</p>;
+  if (isLoading || !data || !layout) return <Skeleton className="h-44" />;
 
   const width = LEFT + layout.weeks * PITCH;
   const height = TOP + 7 * PITCH;
@@ -101,21 +100,27 @@ const ContributionHeatmap = () => {
   return (
     <figure>
       {/* Readout: the value leads; the date follows. */}
-      <figcaption className="mb-3 flex min-h-[1.5rem] flex-wrap items-baseline gap-x-2 text-sm" aria-live="polite">
+      <figcaption className="mb-4 flex min-h-[2rem] flex-wrap items-baseline gap-x-2" aria-live="polite">
         {hovered ? (
           <>
-            <span className="font-semibold text-foreground">{plural(hovered.count)}</span>
-            <span className="text-muted-foreground">on {dayLabel(hovered.date)}</span>
+            <span className="num text-xl">{plural(hovered.count)}</span>
+            <span className="text-ink-2">on {dayLabel(hovered.date)}</span>
           </>
         ) : (
           <>
-            <span className="font-semibold text-foreground">{plural(data.total)}</span>
-            <span className="text-muted-foreground">in the last year</span>
+            <span className="num text-xl">{plural(data.total)}</span>
+            <span className="text-ink-2">in the last year</span>
           </>
         )}
       </figcaption>
 
-      <div className="overflow-x-auto">
+      <div
+        ref={showLatest}
+        className="overflow-x-auto"
+        tabIndex={0}
+        role="group"
+        aria-label="Contribution calendar, scrolls sideways on small screens"
+      >
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="w-full min-w-[640px] select-none"
@@ -129,7 +134,7 @@ const ContributionHeatmap = () => {
               key={`${m.label}-${m.col}`}
               x={LEFT + m.col * PITCH}
               y={11}
-              className="fill-muted-foreground"
+              className="fill-ink-2"
               fontSize={10}
             >
               {m.label}
@@ -144,7 +149,7 @@ const ContributionHeatmap = () => {
               key={d.label}
               x={0}
               y={TOP + d.row * PITCH + CELL - 2}
-              className="fill-muted-foreground"
+              className="fill-ink-2"
               fontSize={10}
             >
               {d.label}
@@ -169,8 +174,8 @@ const ContributionHeatmap = () => {
               height={CELL + 2}
               rx={3}
               fill="none"
-              className="stroke-foreground"
-              strokeWidth={1.5}
+              style={{ stroke: "hsl(var(--ink))" }}
+              strokeWidth={2.5}
               pointerEvents="none"
             />
           )}
@@ -178,7 +183,7 @@ const ContributionHeatmap = () => {
       </div>
 
       {/* Scale legend */}
-      <div className="mt-3 flex items-center justify-end gap-1.5 text-xs text-muted-foreground" aria-hidden="true">
+      <div className="mt-3 flex items-center justify-end gap-1.5 text-sm text-ink-2" aria-hidden="true">
         <span className="mr-1">Less</span>
         {levelFill.map((fill) => (
           <span key={fill} className="h-[11px] w-[11px] rounded-[2px]" style={{ background: fill }} />
@@ -186,23 +191,26 @@ const ContributionHeatmap = () => {
         <span className="ml-1">More</span>
       </div>
 
-      <table className="sr-only">
-        <caption>GitHub contributions per month, last year</caption>
-        <thead>
-          <tr>
-            <th scope="col">Month</th>
-            <th scope="col">Contributions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {layout.byMonth.map(([month, count]) => (
-            <tr key={month}>
-              <th scope="row">{month}</th>
-              <td>{count}</td>
+      {/* The wrapper is what gets hidden: a table ignores sr-only's 1px width. */}
+      <div className="sr-only">
+        <table>
+          <caption>GitHub contributions per month, last year</caption>
+          <thead>
+            <tr>
+              <th scope="col">Month</th>
+              <th scope="col">Contributions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {layout.byMonth.map(([month, count]) => (
+              <tr key={month}>
+                <th scope="row">{month}</th>
+                <td>{count}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 };

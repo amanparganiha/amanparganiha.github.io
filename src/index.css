@@ -1,114 +1,325 @@
-/* Fonts are loaded via <link> tags in index.html (preconnect + stylesheet)
-   instead of a render-blocking CSS @import. */
+/* Design system
+   Black, white and the grey of the wall in Aman's portrait. No accent colour:
+   size and weight do the work. Figtree for everything. */
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree.woff2") format("woff2-variations");
+  font-weight: 300 900;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  /* Visible keyboard-focus ring for every interactive element, including the
-     raw <button>/<a> elements that don't use shadcn's focus classes. */
-  :focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
-  }
-
   :root {
-    --background: 240 24% 98%;
-    --foreground: 245 40% 12%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 245 40% 12%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 245 40% 12%;
-
-    --primary: 249 78% 58%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 244 24% 93%;
-    --secondary-foreground: 245 40% 12%;
-
-    --muted: 244 20% 94%;
-    --muted-foreground: 244 12% 45%;
-
-    --accent: 249 70% 95%;
-    --accent-foreground: 249 70% 42%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 244 22% 90%;
-    --input: 244 22% 90%;
-    --ring: 249 78% 58%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    color-scheme: light;
+    --ground: 60 4% 95%;
+    --surface: 0 0% 100%;
+    --sunk: 60 4% 88%;
+    --ink: 0 0% 9%;
+    --ink-2: 60 2% 34%;
+    --line: 60 3% 79%;
+    --bad: 6 74% 42%;
+    --on-bad: 0 0% 100%;
+    --wall: 30 1% 30%;
+    --header: 4.5rem;
   }
 
   .dark {
-    --background: 225 42% 5%;
-    --foreground: 230 25% 95%;
-
-    --card: 226 34% 9%;
-    --card-foreground: 230 25% 95%;
-
-    --popover: 226 34% 9%;
-    --popover-foreground: 230 25% 95%;
-
-    --primary: 250 85% 66%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 228 26% 15%;
-    --secondary-foreground: 230 25% 95%;
-
-    --muted: 228 26% 15%;
-    --muted-foreground: 230 14% 62%;
-
-    --accent: 248 40% 18%;
-    --accent-foreground: 250 80% 82%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 228 24% 16%;
-    --input: 228 24% 16%;
-    --ring: 250 85% 66%;
-
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    color-scheme: dark;
+    --ground: 60 3% 9%;
+    --surface: 60 2% 14%;
+    --sunk: 60 2% 20%;
+    --ink: 60 8% 95%;
+    --ink-2: 60 3% 68%;
+    --line: 60 2% 27%;
+    --bad: 6 88% 70%;
+    --on-bad: 0 0% 9%;
   }
-}
 
-@layer base {
   * {
-    @apply border-border;
+    @apply border-line;
+    scrollbar-color: hsl(var(--ink) / 0.45) transparent;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
-    font-family: 'Inter', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply bg-ground font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
     text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
-    letter-spacing: -0.02em;
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ink));
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: hsl(var(--ink));
+    color: hsl(var(--ground));
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[84rem];
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .t-hero {
+    font-size: clamp(3.5rem, 8.6vw, 8.75rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+  }
+  .t-page {
+    font-size: clamp(2.6rem, 5.8vw, 5.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+  .t-section {
+    font-size: clamp(2.1rem, 3.7vw, 3.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+  .t-item {
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+  }
+  .t-lede {
+    @apply text-ink-2;
+    font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+    line-height: 1.5;
+  }
+  .t-small {
+    font-size: 0.9688rem;
+    line-height: 1.45;
+  }
+  .num {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.28em;
+    transition: text-underline-offset 150ms;
+  }
+  .link:hover {
+    text-underline-offset: 0.4em;
+  }
+
+  /* Keyed to the page theme, not to the nearest .dark: the header over the
+     portrait is always dark. */
+  .theme-dark,
+  html.dark .theme-light {
+    display: none;
+  }
+  html.dark .theme-dark {
+    display: inline;
+  }
+
+  .panel {
+    @apply rounded-panel bg-surface;
+  }
+
+  /* Every list on the site: heavy rules, and the title underlines on hover. */
+  .rows {
+    border-bottom: 2px solid hsl(var(--ink));
+  }
+  .rows > li {
+    border-top: 2px solid hsl(var(--ink));
+  }
+  .row-title {
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 0.16em;
+    transition: text-decoration-color 150ms;
+  }
+  :is(a, button):hover .row-title {
+    text-decoration-color: currentColor;
+  }
+
+  /* The wall: the portrait's own background, carried on past its edges. */
+  .wall {
+    background: hsl(var(--wall));
+  }
+  .portrait {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    height: 29rem;
+    width: auto;
+    max-width: none;
+    /* Aman stands 54.5% of the way across the image. */
+    transform: translateX(-54.5%);
+    mask-image: linear-gradient(transparent, #000 5rem);
+  }
+  @media (min-width: 1024px) {
+    .portrait {
+      left: 73.5%;
+      height: 100%;
+      mask-image: none;
+    }
+    /* Keeps the wall dark behind the text; ends before it reaches him. */
+    .portrait-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, hsl(var(--wall)) 30%, hsl(var(--wall) / 0) 55%);
+    }
+  }
+
+  /* Markdown articles */
+  .prose-site {
+    @apply prose max-w-none;
+    --tw-prose-body: hsl(var(--ink));
+    --tw-prose-headings: hsl(var(--ink));
+    --tw-prose-lead: hsl(var(--ink-2));
+    --tw-prose-links: hsl(var(--ink));
+    --tw-prose-bold: hsl(var(--ink));
+    --tw-prose-counters: hsl(var(--ink-2));
+    --tw-prose-bullets: hsl(var(--ink-2));
+    --tw-prose-hr: hsl(var(--line));
+    --tw-prose-quotes: hsl(var(--ink));
+    --tw-prose-quote-borders: hsl(var(--ink));
+    --tw-prose-captions: hsl(var(--ink-2));
+    --tw-prose-code: hsl(var(--ink));
+    --tw-prose-pre-code: hsl(var(--ink));
+    --tw-prose-pre-bg: hsl(var(--surface));
+    --tw-prose-th-borders: hsl(var(--ink));
+    --tw-prose-td-borders: hsl(var(--line));
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+  .prose-site :where(h2) {
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    font-weight: 700;
+    margin-top: 2.4em;
+    margin-bottom: 0.7em;
+  }
+  .prose-site :where(h2, h3) a {
+    text-decoration: none;
+  }
+  .prose-site :where(a) {
+    font-weight: 500;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  .prose-site :where(a):hover {
+    text-decoration-thickness: 2.5px;
+  }
+  .prose-site :where(code)::before,
+  .prose-site :where(code)::after {
+    content: none;
+  }
+  .prose-site :where(:not(pre) > code) {
+    @apply rounded bg-surface px-1.5 py-0.5;
+    font-size: 0.875em;
+    font-weight: 500;
+  }
+  /* Text keeps a readable measure; figures and tables may run wider. */
+  .article > * {
+    max-width: 44rem;
+  }
+  .article > figure {
+    max-width: none;
+  }
+  .article > .overflow-x-auto {
+    max-width: 52rem;
+  }
+  .article > :first-child {
+    margin-top: 0;
+  }
+  .prose-site :where(table) {
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  :root,
+  .dark {
+    --ground: 0 0% 100%;
+    --surface: 0 0% 100%;
+    --ink: 0 0% 0%;
+    --ink-2: 0 0% 25%;
+  }
+  /* Every size is in rem, so this scales the whole page: the resume fits two. */
+  html {
+    font-size: 13.5px;
+  }
+  body {
+    font-size: 9.5pt;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}
+
+/* Air Canvas brush size */
+@layer components {
+  .range {
+    @apply h-11 cursor-pointer appearance-none bg-transparent;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: hsl(var(--sunk));
+  }
+  .range::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: hsl(var(--sunk));
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background: hsl(var(--ink));
+  }
+  .range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    background: hsl(var(--ink));
   }
 }

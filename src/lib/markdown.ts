@@ -11,8 +11,30 @@ export function computeReadTime(text: string): string {
   return `${minutes} min`;
 }
 
-/** front-matter parses bare YAML dates into Date objects; keep them as YYYY-MM-DD. */
-export function normalizeDate(date: string | Date | undefined): string {
-  if (date instanceof Date) return date.toISOString().slice(0, 10);
-  return String(date ?? "");
+/** What importing a .md file gives you (see scripts/frontmatter-plugin.ts). */
+export interface MarkdownFile<Attributes> {
+  attributes: Attributes;
+  body: string;
+}
+
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
+}
+
+export interface Heading {
+  id: string;
+  text: string;
+}
+
+/** The "## " headings of a post, for its table of contents. Skips code blocks. */
+export function getHeadings(body: string): Heading[] {
+  const prose = body.replace(/^```[\s\S]*?^```/gm, "");
+  return Array.from(prose.matchAll(/^## (.+)$/gm), ([, raw]) => {
+    const text = raw.replace(/[*_`]/g, "").trim();
+    return { id: slugify(text), text };
+  });
 }

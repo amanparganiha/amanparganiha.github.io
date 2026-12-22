@@ -1,24 +1,23 @@
-import { Link, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import Seo from "@/components/Seo";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <Link to="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </Link>
-      </div>
+const NotFound = () => (
+  <div className="wrap py-20 lg:py-32">
+    <Seo title="Page not found" description="This page doesn't exist or has moved." />
+    <h1 className="t-page max-w-[14ch]">Page not found</h1>
+    <p className="t-lede mt-6 max-w-[44ch]">
+      Nothing lives at this address. It may have moved, or the link may have a typo.
+    </p>
+    <div className="mt-9 flex flex-wrap gap-3">
+      <Button asChild>
+        <Link to="/">Go to the home page</Link>
+      </Button>
+      <Button asChild variant="quiet">
+        <Link to="/projects">See the projects</Link>
+      </Button>
     </div>
-  );
-};
+  </div>
+);
 
 export default NotFound;

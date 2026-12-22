@@ -12,11 +12,6 @@ metrics:
     label: "held-out cosine, up from 0.667 with 9× the data"
   - value: "29.9M"
     label: "trained parameters; encoder and decoder stay frozen"
-links:
-  - label: "GitHub"
-    href: "https://github.com/amanparganiha/livejepa"
-  - label: "Every result with its command"
-    href: "https://github.com/amanparganiha/livejepa/blob/main/RESULTS.md"
 ---
 
 ## The idea

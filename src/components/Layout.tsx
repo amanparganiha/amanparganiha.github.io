@@ -1,9 +1,10 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
 import Navbar from "./Navbar";
-import NebulaBackground from "./NebulaBackground";
-import CommandPalette from "./CommandPalette";
+import Footer from "./Footer";
+
+// Search pulls in cmdk and the dialog code, so it loads on first use.
+const CommandPalette = lazy(() => import("./CommandPalette"));
 
 declare global {
   interface Window {
@@ -12,48 +13,61 @@ declare global {
 }
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const firstLoad = useRef(true);
+  const mainRef = useRef<HTMLElement>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchLoaded, setSearchLoaded] = useState(false);
 
-  useEffect(() => {
-    // Instant, not smooth: the route-enter fade below should start with the
-    // new page already at the top rather than visibly crawling up to it.
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname]);
+  const openSearch = useCallback(() => {
+    setSearchLoaded(true);
+    setSearchOpen(true);
+  }, []);
 
-  // GoatCounter SPA tracking — the script counts the initial page load by
-  // itself; client-side route changes have to be counted manually. No-ops
-  // when the script isn't loaded (dev, or analytics not configured yet).
   useEffect(() => {
     if (firstLoad.current) {
       firstLoad.current = false;
       return;
     }
+    if (!hash) window.scrollTo({ top: 0, behavior: "instant" });
+    // Tell screen readers and keyboards that the page changed.
+    mainRef.current?.focus({ preventScroll: true });
+    // GoatCounter counts the first load itself; later routes are counted here.
+    // No-op when the script isn't loaded (see index.html).
     window.goatcounter?.count?.({ path: pathname });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- hash changes scroll natively
   }, [pathname]);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        setSearchLoaded(true);
+        setSearchOpen((o) => !o);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <NebulaBackground />
-      <Navbar />
-      <CommandPalette />
-      {/* Keyed by pathname: each route change re-mounts main with a short
-          enter fade. Exit animations are deliberately omitted — they're
-          brittle with react-router v6 + lazy routes. */}
-      <motion.main
-        key={pathname}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        className="flex-1"
+    <div className="flex min-h-screen flex-col">
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-full bg-ink px-5 py-3 font-semibold text-ground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
+        Skip to content
+      </a>
+      <Navbar onSearch={openSearch} />
+      {searchLoaded && (
+        <Suspense fallback={null}>
+          <CommandPalette open={searchOpen} onOpenChange={setSearchOpen} />
+        </Suspense>
+      )}
+      <main id="main" ref={mainRef} tabIndex={-1} className="flex-1 outline-none">
         {children}
-      </motion.main>
-      <footer className="border-t border-border/50 py-8">
-        <div className="mx-auto max-w-6xl px-6 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Aman Parganiha. All rights reserved.
-        </div>
-      </footer>
+      </main>
+      <Footer />
     </div>
   );
 };

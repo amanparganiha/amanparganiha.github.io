@@ -1,5 +1,4 @@
-import fm from "front-matter";
-import { computeReadTime, normalizeDate, slugFromPath } from "@/lib/markdown";
+import { computeReadTime, slugFromPath, type MarkdownFile } from "@/lib/markdown";
 
 export interface PostMeta {
   slug: string;
@@ -16,28 +15,27 @@ export interface Post extends PostMeta {
 
 interface FrontmatterAttributes {
   title?: string;
-  date?: string | Date;
+  date?: string;
   tags?: string[];
   excerpt?: string;
 }
 
-// Eagerly load every markdown file in src/content/posts as a raw string.
-const modules = import.meta.glob("../content/posts/*.md", {
-  query: "?raw",
+// Every markdown file in src/content/posts, parsed at build time by
+// scripts/frontmatter-plugin.ts.
+const modules = import.meta.glob<MarkdownFile<FrontmatterAttributes>>("../content/posts/*.md", {
   import: "default",
   eager: true,
-}) as Record<string, string>;
+});
 
 const posts: Post[] = Object.entries(modules)
-  // README.md lives in the folder for documentation — skip anything without frontmatter.
+  // README.md lives in the folder for documentation: skip anything without frontmatter.
   .filter(([path]) => slugFromPath(path).toLowerCase() !== "readme")
-  .map(([path, raw]) => {
-    const { attributes, body } = fm<FrontmatterAttributes>(raw);
+  .map(([path, { attributes, body }]) => {
     const slug = slugFromPath(path);
     return {
       slug,
       title: attributes.title ?? slug,
-      date: normalizeDate(attributes.date),
+      date: (attributes.date ?? "").slice(0, 10), // YAML dates arrive as ISO timestamps
       tags: attributes.tags ?? [],
       excerpt: attributes.excerpt ?? "",
       readTime: computeReadTime(body),
@@ -63,8 +61,10 @@ export function getAllTags(): string[] {
 export function formatDate(date: string, opts?: Intl.DateTimeFormatOptions): string {
   const parsed = new Date(date);
   if (Number.isNaN(parsed.getTime())) return date;
-  return parsed.toLocaleDateString(
-    "en-US",
-    opts ?? { year: "numeric", month: "short", day: "numeric" }
-  );
+  // Dates are plain UTC days. Without timeZone, readers west of Greenwich would
+  // see the day before, and hydration would disagree with the prerendered page.
+  return parsed.toLocaleDateString("en-US", {
+    ...(opts ?? { year: "numeric", month: "short", day: "numeric" }),
+    timeZone: "UTC",
+  });
 }

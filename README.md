@@ -5,9 +5,9 @@ Live at **[amanparganiha.github.io](https://amanparganiha.github.io)**.
 
 ## Stack
 
-- **Vite 5 + React 18 + TypeScript**, styled with **Tailwind CSS** and shadcn/ui
-- **react-router-dom** (BrowserRouter) with a [spa-github-pages](https://github.com/rafgraph/spa-github-pages) 404 fallback for deep links on GitHub Pages
-- **framer-motion** animations, **TanStack Query** for live GitHub data
+- **Vite 5 + React 18 + TypeScript**, styled with **Tailwind CSS**; one typeface, Figtree, served from this site
+- **react-router-dom**, with every page written to its own HTML file at build time, so deep links, search engines and link previews get the real page
+- **TanStack Query** for live GitHub data
 - **MediaPipe** hand tracking powering the in-browser [Air Canvas demo](https://amanparganiha.github.io/projects/air-canvas)
 
 ## Development
@@ -15,9 +15,10 @@ Live at **[amanparganiha.github.io](https://amanparganiha.github.io)**.
 ```sh
 npm install
 npm run dev        # local dev server
-npm run build      # production build (runs gen:feed first)
+npm run build      # feeds, bundle, then one HTML file and one preview image per page
 npm run preview    # serve the production build locally
 npm run test       # vitest
+npm run lint       # eslint
 npm run gen:feed   # regenerate public/sitemap.xml + public/rss.xml
 npx tsc -p tsconfig.app.json --noEmit   # typecheck (vite build does not)
 ```
@@ -31,6 +32,13 @@ labels, open-source highlights).
 Blog posts are markdown files in **`src/content/posts/`** — drop in a new `.md`
 file with frontmatter and it is published automatically on the next push. See
 [`src/content/posts/README.md`](src/content/posts/README.md) for the format.
+
+Case studies are markdown files in **`src/content/work/`**, and the photo on the
+home page is **`public/portrait.webp`**.
+
+Colours, type and spacing live in **`src/index.css`** and
+**`tailwind.config.ts`**. A new page goes in **`src/routes.ts`**, plus the list in
+**`src/entry-server.tsx`** so the build writes its HTML.
 
 ## Deployment
 

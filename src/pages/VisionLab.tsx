@@ -1,23 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Camera,
-  Loader2,
-  AlertTriangle,
-  Eraser,
-  Undo2,
-  Trash2,
-  Download,
-  VideoOff,
-  Hand,
-  Sparkles,
-} from "lucide-react";
+import { Camera, Download, Eraser, Trash2, Undo2, VideoOff } from "lucide-react";
 import type { HandLandmarker } from "@mediapipe/tasks-vision";
 import { Button } from "@/components/ui/button";
-import { Slider } from "@/components/ui/slider";
-import { Switch } from "@/components/ui/switch";
-import { Badge } from "@/components/ui/badge";
-import FadeIn from "@/components/FadeIn";
 import Seo from "@/components/Seo";
+import { cn } from "@/lib/utils";
 import { getHandLandmarker } from "@/lib/vision/handLandmarker";
 import {
   fingersUp,
@@ -47,16 +33,15 @@ interface Stroke {
 type PaletteItem = { id: string; kind: "color"; color: string } | { id: string; kind: "eraser" };
 
 const PALETTE: PaletteItem[] = [
-  { id: "white", kind: "color", color: "#f8fafc" },
-  { id: "violet", kind: "color", color: "#a78bfa" },
-  { id: "cyan", kind: "color", color: "#22d3ee" },
-  { id: "pink", kind: "color", color: "#f472b6" },
-  { id: "amber", kind: "color", color: "#fbbf24" },
-  { id: "emerald", kind: "color", color: "#34d399" },
+  { id: "yellow", kind: "color", color: "#ffbf00" },
+  { id: "white", kind: "color", color: "#ffffff" },
+  { id: "red", kind: "color", color: "#ff5a3c" },
+  { id: "green", kind: "color", color: "#3ddc84" },
+  { id: "blue", kind: "color", color: "#4db2ff" },
   { id: "eraser", kind: "eraser" },
 ];
 
-const DEFAULT_COLOR = "#a78bfa";
+const DEFAULT_COLOR = "#ffbf00";
 // Frames the air-cursor must dwell on a palette band before it's selected.
 const DWELL_FRAMES = 14;
 const ERASE_COLOR = "rgba(0,0,0,1)";
@@ -111,7 +96,7 @@ function drawSkeleton(ctx: CanvasRenderingContext2D, lm: { x: number; y: number 
     ctx.lineTo((1 - lm[b].x) * w, lm[b].y * h);
     ctx.stroke();
   }
-  ctx.fillStyle = "#a78bfa";
+  ctx.fillStyle = "#ffbf00";
   for (const p of lm) {
     ctx.beginPath();
     ctx.arc((1 - p.x) * w, p.y * h, 3, 0, Math.PI * 2);
@@ -175,7 +160,7 @@ function drawDwellRing(
 function describeError(e: unknown): string {
   const name = e instanceof DOMException ? e.name : "";
   if (name === "NotAllowedError" || name === "SecurityError")
-    return "Camera access was blocked. Allow the camera for this site in your browser, then click “Enable camera” again.";
+    return "Camera access was blocked. Allow the camera for this site in your browser, then try again.";
   if (name === "NotFoundError" || name === "DevicesNotFoundError")
     return "No camera was found on this device.";
   if (name === "NotReadableError")
@@ -184,6 +169,13 @@ function describeError(e: unknown): string {
     ? `Couldn't start the demo: ${e.message}`
     : "Couldn't start the demo. Please try again.";
 }
+
+const GESTURES = [
+  { pose: "Index finger up", does: "Draws." },
+  { pose: "Index and middle fingers up", does: "Moves the cursor without drawing." },
+  { pose: "Two fingers held over a colour", does: "Picks that colour once the ring closes." },
+  { pose: "Fist or open palm", does: "Lifts the pen." },
+];
 
 type Status = "idle" | "loading" | "running" | "error";
 
@@ -504,7 +496,7 @@ const VisionLab = () => {
     out.height = paint.height;
     const octx = out.getContext("2d");
     if (!octx) return;
-    octx.fillStyle = "#0a0a12";
+    octx.fillStyle = "#161616";
     octx.fillRect(0, 0, out.width, out.height);
     octx.drawImage(paint, 0, 0);
     const a = document.createElement("a");
@@ -537,176 +529,157 @@ const VisionLab = () => {
   const running = status === "running";
 
   return (
-    <div className="py-16 md:py-24">
+    <div className="wrap pb-24 pt-12 lg:pt-16">
       <Seo
         title="Air Canvas: Live Hand-Tracking Demo"
         description="Draw in the air with your finger. A real-time computer-vision demo that runs entirely in your browser, with no backend and no install."
         path="/projects/air-canvas"
       />
-      <div className="mx-auto max-w-5xl px-6">
-        <FadeIn>
-          <Badge variant="secondary" className="mb-3">
-            <Sparkles size={13} className="mr-1" /> Computer Vision · runs in your browser
-          </Badge>
-          <h1 className="text-3xl md:text-4xl font-bold mb-3">Air Canvas</h1>
-          <p className="text-muted-foreground mb-8 max-w-2xl">
-            Real-time hand tracking, fully client-side. A MediaPipe model streams 21 hand keypoints
-            from your webcam; the gesture logic, jitter smoothing, and drawing pipeline are built on
-            top. <span className="text-foreground">Point your index finger to draw.</span> Your camera
-            never leaves your device.
-          </p>
-        </FadeIn>
+      <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <h1 className="t-page">Air Canvas</h1>
+        <p className="max-w-[60ch]">
+          Point your index finger at the camera and draw. A MediaPipe model finds 21 points on your hand in every
+          frame; the gesture rules, the smoothing and the drawing are mine. It all runs in this tab, and the video
+          never leaves your device.
+        </p>
+      </div>
 
-        <FadeIn delay={0.1}>
-          {/* Stage */}
-          <div
-            ref={containerRef}
-            className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-black"
-          >
-            <video
-              ref={videoRef}
-              className="absolute inset-0 h-full w-full -scale-x-100 object-cover"
-              playsInline
-              muted
-            />
-            <canvas ref={paintRef} className="pointer-events-none absolute inset-0 h-full w-full" />
-            <canvas ref={overlayRef} className="pointer-events-none absolute inset-0 h-full w-full" />
+      <div
+        ref={containerRef}
+        className="dark relative mt-10 aspect-[4/3] w-full overflow-hidden rounded-panel wall text-white sm:aspect-video sm:max-w-[calc((100svh-7rem)*16/9)]"
+      >
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full -scale-x-100 object-cover"
+          playsInline
+          muted
+        />
+        <canvas ref={paintRef} className="pointer-events-none absolute inset-0 h-full w-full" />
+        <canvas ref={overlayRef} className="pointer-events-none absolute inset-0 h-full w-full" />
 
-            {/* Palette — clickable and air-hover selectable */}
-            {running && (
-              <div className="absolute left-1/2 top-3 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3 py-2 backdrop-blur-md">
-                {PALETTE.map((item) => {
-                  const active =
-                    item.kind === "eraser" ? tool === "eraser" : tool === "pen" && color === item.color;
-                  const hovered = hoverId === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      ref={(el) => {
-                        swatchEls.current[item.id] = el;
-                      }}
-                      onClick={() => applySelection(item.id)}
-                      aria-label={item.kind === "eraser" ? "Eraser" : `Color ${item.id}`}
-                      className={`grid h-7 w-7 place-items-center rounded-full ring-2 ring-offset-2 ring-offset-black/40 transition-all ${
-                        active ? "ring-white" : hovered ? "ring-white/70" : "ring-transparent"
-                      } ${hovered ? "scale-110" : ""}`}
-                      style={item.kind === "color" ? { backgroundColor: item.color } : undefined}
-                    >
-                      {item.kind === "eraser" && <Eraser size={15} className="text-white" />}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* HUD */}
-            {running && (
-              <>
-                <span className="absolute left-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
-                  {gesture === "draw" ? "✏️ Drawing" : gesture === "move" ? "✋ Move / select" : "✊ Pen up"}
-                </span>
-                <span className="absolute right-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-xs font-medium text-white/80 backdrop-blur-md">
-                  {fps} FPS
-                </span>
-                {!handDetected && (
-                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1.5 text-xs text-white/90 backdrop-blur-md">
-                    <Hand size={13} className="mr-1 inline" /> Show your hand to the camera
-                  </div>
-                )}
-              </>
-            )}
-
-            {/* Idle / loading / error overlays */}
-            {status !== "running" && (
-              <div className="absolute inset-0 grid place-items-center bg-gradient-to-b from-black/40 to-black/70 p-6 text-center">
-                {status === "idle" && (
-                  <div className="max-w-sm">
-                    <Camera className="mx-auto mb-3 text-primary" size={32} />
-                    <h2 className="mb-1 text-lg font-semibold text-white">Enable your camera to start</h2>
-                    <p className="mb-4 text-sm text-white/70">
-                      Everything runs locally in your browser. The video and the hand model never
-                      leave your device.
-                    </p>
-                    <Button onClick={start}>
-                      <Camera size={16} className="mr-1.5" /> Enable camera
-                    </Button>
-                  </div>
-                )}
-                {status === "loading" && (
-                  <div className="text-white/90">
-                    <Loader2 className="mx-auto mb-3 animate-spin text-primary" size={30} />
-                    <p className="text-sm">Loading the hand-tracking model…</p>
-                    <p className="mt-1 text-xs text-white/60">First load fetches ~10 MB; it's cached after.</p>
-                  </div>
-                )}
-                {status === "error" && (
-                  <div className="max-w-sm">
-                    <AlertTriangle className="mx-auto mb-3 text-amber-400" size={30} />
-                    <p className="mb-4 text-sm text-white/85">{errorMsg}</p>
-                    <Button variant="outline" onClick={start}>
-                      Try again
-                    </Button>
-                  </div>
-                )}
-              </div>
-            )}
+        {/* Palette: clickable, and selectable by hovering a finger over it */}
+        {running && (
+          <div className="absolute left-1/2 top-3 flex -translate-x-1/2 items-center gap-2 rounded-panel bg-[#161616] p-2.5">
+            {PALETTE.map((item) => {
+              const active =
+                item.kind === "eraser" ? tool === "eraser" : tool === "pen" && color === item.color;
+              const hovered = hoverId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  ref={(el) => {
+                    swatchEls.current[item.id] = el;
+                  }}
+                  onClick={() => applySelection(item.id)}
+                  aria-pressed={active}
+                  aria-label={item.kind === "eraser" ? "Eraser" : `Draw in ${item.id}`}
+                  className={cn(
+                    "grid h-9 w-9 place-items-center rounded-control border-[3px] transition-transform",
+                    active || hovered ? "border-white" : "border-transparent",
+                    hovered && "scale-110",
+                  )}
+                >
+                  {item.kind === "color" ? (
+                    <span className="block h-6 w-6 rounded-[3px]" style={{ backgroundColor: item.color }} />
+                  ) : (
+                    <Eraser size={20} aria-hidden="true" />
+                  )}
+                </button>
+              );
+            })}
           </div>
-        </FadeIn>
+        )}
 
-        {/* Controls */}
-        <FadeIn delay={0.15}>
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <div className="flex min-w-[180px] flex-1 items-center gap-3">
-              <span className="text-sm text-muted-foreground">Brush</span>
-              <Slider
-                value={[brushSize]}
-                min={2}
-                max={28}
-                step={1}
-                onValueChange={(v) => setBrushSize(v[0])}
-                className="max-w-[220px]"
-                aria-label="Brush size"
-              />
-              <span className="w-6 text-sm tabular-nums text-muted-foreground">{brushSize}</span>
-            </div>
+        {running && (
+          <div className="absolute inset-x-3 bottom-3 flex justify-between text-[0.9375rem] font-semibold">
+            <span className="rounded-control bg-[#161616] px-3 py-1.5">
+              {!handDetected
+                ? "Show your hand to the camera"
+                : gesture === "draw"
+                  ? "Drawing"
+                  : gesture === "move"
+                    ? "Moving"
+                    : "Pen up"}
+            </span>
+            <span className="rounded-control bg-[#161616] px-3 py-1.5 tabular-nums">{fps} FPS</span>
+          </div>
+        )}
 
-            <label className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Switch checked={showSkeleton} onCheckedChange={setShowSkeleton} aria-label="Toggle hand skeleton" />
-              Show hand skeleton
-            </label>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <Button variant="outline" size="sm" onClick={() => setTool(tool === "eraser" ? "pen" : "eraser")}>
-                <Eraser size={15} className={`mr-1 ${tool === "eraser" ? "text-primary" : ""}`} /> Eraser
-              </Button>
-              <Button variant="outline" size="sm" onClick={undo} disabled={!canUndo}>
-                <Undo2 size={15} className="mr-1" /> Undo
-              </Button>
-              <Button variant="outline" size="sm" onClick={clearAll} disabled={!hasDrawing}>
-                <Trash2 size={15} className="mr-1" /> Clear
-              </Button>
-              <Button variant="outline" size="sm" onClick={download} disabled={!hasDrawing}>
-                <Download size={15} className="mr-1" /> Save PNG
-              </Button>
-              {running && (
-                <Button variant="ghost" size="sm" onClick={stopCamera}>
-                  <VideoOff size={15} className="mr-1" /> Stop
-                </Button>
+        {!running && (
+          <div className="absolute inset-0 grid place-items-center p-6">
+            <div className="max-w-[26rem] text-center" role={status === "error" ? "alert" : "status"}>
+              {status === "loading" ? (
+                <>
+                  <p className="text-lg font-semibold">Loading the hand-tracking model</p>
+                  <p className="mt-2">The first visit downloads about 10 MB. After that it's cached.</p>
+                </>
+              ) : (
+                <>
+                  <p className="mb-6 text-lg">
+                    {status === "error" ? errorMsg : "Your browser will ask to use the camera. Nothing is recorded or uploaded."}
+                  </p>
+                  <Button onClick={start}>
+                    <Camera size={18} aria-hidden="true" /> {status === "error" ? "Try again" : "Turn on the camera"}
+                  </Button>
+                </>
               )}
             </div>
           </div>
-        </FadeIn>
-
-        {/* How to use */}
-        <FadeIn delay={0.2}>
-          <div className="mt-8 grid gap-3 rounded-lg border border-border bg-muted/30 p-5 text-sm text-muted-foreground sm:grid-cols-2">
-            <p><span className="font-medium text-foreground">☝️ One finger (index):</span> draw</p>
-            <p><span className="font-medium text-foreground">✌️ Two fingers (index + middle):</span> move the cursor without drawing</p>
-            <p><span className="font-medium text-foreground">🎯 Hover a color:</span> pause on a palette band in move-mode to select it</p>
-            <p><span className="font-medium text-foreground">✊ Fist / 🖐️ open palm:</span> lift the pen</p>
-          </div>
-        </FadeIn>
+        )}
       </div>
+
+      <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <label className="flex items-center gap-3 font-medium">
+          Brush
+          <input
+            type="range"
+            className="range !w-44"
+            min={2}
+            max={28}
+            value={brushSize}
+            onChange={(e) => setBrushSize(Number(e.target.value))}
+          />
+          <span className="w-12 tabular-nums">{brushSize} px</span>
+        </label>
+        <label className="flex min-h-[2.75rem] items-center gap-2.5 font-medium">
+          <input
+            type="checkbox"
+            className="h-5 w-5 accent-[hsl(var(--ink))]"
+            checked={showSkeleton}
+            onChange={(e) => setShowSkeleton(e.target.checked)}
+          />
+          Show hand points
+        </label>
+        <div className="flex flex-wrap gap-2 lg:ml-auto">
+          <Button variant="quiet" size="sm" onClick={undo} disabled={!canUndo}>
+            <Undo2 size={16} aria-hidden="true" /> Undo
+          </Button>
+          <Button variant="quiet" size="sm" onClick={clearAll} disabled={!hasDrawing}>
+            <Trash2 size={16} aria-hidden="true" /> Clear
+          </Button>
+          <Button variant="quiet" size="sm" onClick={download} disabled={!hasDrawing}>
+            <Download size={16} aria-hidden="true" /> Save PNG
+          </Button>
+          {running && (
+            <Button variant="primary" size="sm" onClick={stopCamera}>
+              <VideoOff size={16} aria-hidden="true" /> Turn off the camera
+            </Button>
+          )}
+        </div>
+      </div>
+
+      <section className="mt-16 lg:mt-20">
+        <h2 className="t-section mb-8">What your hand does</h2>
+        <dl className="border-b">
+          {GESTURES.map((g) => (
+            <div key={g.pose} className="grid gap-x-6 gap-y-1 border-t py-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+              <dt className="text-xl font-semibold">{g.pose}</dt>
+              <dd>{g.does}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </div>
   );
 };

@@ -1,108 +1,132 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, Search, X, type LucideIcon } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "@/components/ThemeToggle";
-import { OPEN_PALETTE_EVENT } from "@/components/CommandPalette";
+import { personalInfo } from "@/data/portfolio";
 
-type NavItem = { label: string; path: string; icon?: LucideIcon };
-
-const navItems: NavItem[] = [
-  { label: "Home", path: "/" },
-  { label: "Resume", path: "/resume" },
+const navItems = [
   { label: "Projects", path: "/projects" },
-  { label: "Open Source", path: "/open-source" },
-  { label: "Blogs", path: "/blogs" },
+  { label: "Resume", path: "/resume" },
+  { label: "Open source", path: "/open-source" },
+  { label: "Blog", path: "/blogs" },
   { label: "Contact", path: "/contact" },
 ];
 
-const Navbar = () => {
-  const location = useLocation();
-  const [mobileOpen, setMobileOpen] = useState(false);
+const Navbar = ({ onSearch }: { onSearch: () => void }) => {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // On the home page the header lies on the portrait until that scrolls away.
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+  const onWall = pathname === "/" && !scrolled;
+
+  // Case studies live under /work but belong to Projects.
   const isActive = (path: string) =>
-    path === "/"
-      ? location.pathname === "/"
-      : location.pathname === path || location.pathname.startsWith(`${path}/`);
+    pathname === path ||
+    pathname.startsWith(`${path}/`) ||
+    (path === "/projects" && pathname.startsWith("/work/"));
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link to="/" className="text-xl font-bold tracking-tight font-[Space_Grotesk]">
-          <span className="text-primary">A</span>P
+    <header className={cn("no-print sticky top-0 z-40 text-ink", onWall ? "dark" : "bg-ground")}>
+      <nav aria-label="Main" className="wrap flex h-[var(--header)] items-center justify-between gap-6">
+        <Link to="/" className="text-[1.25rem] font-bold leading-none tracking-[-0.03em]" aria-current={pathname === "/" ? "page" : undefined}>
+          {personalInfo.name}
         </Link>
 
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-1">
-          <ul className="flex items-center gap-1">
+        <div className="hidden items-center gap-1 lg:flex">
+          <ul className="flex items-center">
             {navItems.map((item) => (
               <li key={item.path}>
                 <Link
                   to={item.path}
+                  aria-current={isActive(item.path) ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-medium transition-colors",
-                    isActive(item.path)
-                      ? "bg-accent text-accent-foreground"
-                      : item.icon
-                        ? "text-primary/80 hover:text-primary hover:bg-accent/50"
-                        : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
+                    "rounded-full px-4 py-2.5 font-medium transition-colors",
+                    isActive(item.path) ? "bg-ink text-ground" : "hover:bg-ink/10",
                   )}
                 >
-                  {item.icon && <item.icon size={15} strokeWidth={1.75} />}
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
           <button
-            onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
-            className="ml-1 flex items-center gap-2 rounded-md border border-border/60 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
-            aria-label="Open command palette"
+            type="button"
+            onClick={onSearch}
+            className="ml-1 grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-ink/10"
+            aria-label="Search the site"
+            title="Search (Ctrl K)"
           >
-            <Search size={13} />
-            <kbd className="font-mono text-[10px] tracking-wide">Ctrl K</kbd>
+            <Search size={19} />
           </button>
           <ThemeToggle />
         </div>
 
-        {/* Mobile toggle */}
-        <div className="flex items-center gap-1 md:hidden">
-          <ThemeToggle />
+        <div className="flex items-center gap-1 lg:hidden">
           <button
-            className="p-2 rounded-md hover:bg-accent"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
+            type="button"
+            onClick={onSearch}
+            className="grid h-11 w-11 place-items-center rounded-full hover:bg-ink/10"
+            aria-label="Search the site"
+          >
+            <Search size={20} />
+          </button>
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center rounded-full hover:bg-ink/10"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
             aria-controls="mobile-menu"
           >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div id="mobile-menu" className="md:hidden border-t border-border/50 bg-background">
-          <ul className="flex flex-col px-6 py-4 gap-1">
+      {open && (
+        <div
+          id="mobile-menu"
+          className={cn(
+            "absolute inset-x-0 top-full pb-6 shadow-[0_24px_40px_-24px_rgb(0_0_0/0.45)] lg:hidden",
+            onWall ? "wall [--line:0_0%_46%]" : "border-b bg-ground",
+          )}
+        >
+          <ul className="wrap">
             {navItems.map((item) => (
-              <li key={item.path}>
+              <li key={item.path} className="border-t">
                 <Link
                   to={item.path}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    "flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium transition-colors",
-                    isActive(item.path)
-                      ? "bg-accent text-accent-foreground"
-                      : item.icon
-                        ? "text-primary/80 hover:text-primary hover:bg-accent/50"
-                        : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
-                  )}
+                  aria-current={isActive(item.path) ? "page" : undefined}
+                  className="num flex min-h-[3.5rem] items-center justify-between text-[1.375rem]"
                 >
-                  {item.icon && <item.icon size={16} strokeWidth={1.75} />}
                   {item.label}
+                  {isActive(item.path) && <span className="h-2.5 w-2.5 rounded-full bg-ink" aria-hidden="true" />}
                 </Link>
               </li>
             ))}
+            <li className="border-t pt-3">
+              <div className="-ml-3">
+                <ThemeToggle label />
+              </div>
+            </li>
           </ul>
         </div>
       )}

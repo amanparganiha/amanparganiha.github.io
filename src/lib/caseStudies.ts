@@ -1,5 +1,4 @@
-import fm from "front-matter";
-import { computeReadTime, slugFromPath } from "@/lib/markdown";
+import { computeReadTime, slugFromPath, type MarkdownFile } from "@/lib/markdown";
 
 // Case studies are markdown files in src/content/work, served at /work/<slug>.
 // Same pipeline as the blog (see posts.ts), with work-specific frontmatter.
@@ -40,16 +39,14 @@ interface FrontmatterAttributes {
   links?: { label?: string; href?: string }[];
 }
 
-const modules = import.meta.glob("../content/work/*.md", {
-  query: "?raw",
+const modules = import.meta.glob<MarkdownFile<FrontmatterAttributes>>("../content/work/*.md", {
   import: "default",
   eager: true,
-}) as Record<string, string>;
+});
 
 const caseStudies: CaseStudy[] = Object.entries(modules)
   .filter(([path]) => slugFromPath(path).toLowerCase() !== "readme")
-  .map(([path, raw]) => {
-    const { attributes, body } = fm<FrontmatterAttributes>(raw);
+  .map(([path, { attributes, body }]) => {
     const slug = slugFromPath(path);
     return {
       slug,
@@ -82,9 +79,4 @@ export function getAllCaseStudies(): CaseStudy[] {
 
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
   return caseStudies.find((c) => c.slug === slug);
-}
-
-/** "/work/livejepa" -> the case study it points at, if it exists. */
-export function getCaseStudyByPath(path: string): CaseStudy | undefined {
-  return caseStudies.find((c) => caseStudyPath(c.slug) === path);
 }

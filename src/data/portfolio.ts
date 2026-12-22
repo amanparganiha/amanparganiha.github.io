@@ -3,14 +3,17 @@ export const personalInfo = {
   title: "AI & Software Engineer",
   tagline: "AI & Software Engineer: production computer vision, LLM systems and ML research.",
   status: "Robotics Programming Intern @ Janyu Tech",
-  heroHeadline: "I build AI systems that ship.",
   heroSub:
-    "AI & Software Engineer. I've shipped a real-time vision system that runs 24/7 on an aluminium casting line, and I build LLM apps and research prototypes end to end.",
+    "I'm an AI & Software Engineer, and I build systems that ship. One runs 24/7 on an aluminium casting line. I also build LLM apps and research prototypes, end to end.",
   photo: "/profile-480.webp",
   email: "aman.parganiha.16@gmail.com",
   location: "India",
-  about:
-    "I'm an M.Tech CSE (AI/ML) student at IIIT Naya Raipur and a Robotics Programming Intern at Janyu Tech. There I built and deployed a real-time computer vision system that tracks moulds on an aluminium casting line and drives automated skimming; it replaced a physical sensor and runs live in production. I also build LLM applications end to end (RAG pipelines, agentic workflows, prompt-to-app generation), and my M.Tech thesis, LiveJEPA, rebuilds and stress-tests selective decoding for streaming video captioning. I care about evaluations that hold up and software that keeps running.",
+  about: [
+    "I'm an M.Tech CSE (AI/ML) student at IIIT Naya Raipur and a Robotics Programming Intern at Janyu Tech. There I built and deployed a real-time computer vision system that tracks moulds on an aluminium casting line and drives automated skimming; it replaced a physical sensor and runs live in production.",
+    "I also build LLM applications end to end (RAG pipelines, agentic workflows, prompt-to-app generation), and my M.Tech thesis, LiveJEPA, rebuilds and stress-tests selective decoding for streaming video captioning. I care about evaluations that hold up and software that keeps running.",
+  ],
+  availability:
+    "I'm currently available for freelance work, consulting, and full-time roles in AI/ML.",
 
   social: {
     github: "https://github.com/amanparganiha",
@@ -243,7 +246,6 @@ export const certifications: Certification[] = [
     name: "Dynamic Programming Camp",
     issuer: "AlgoUniversity",
     date: "May 2026",
-    url: "https://d3uam8jk4sa4y4.cloudfront.net/static/certificates/Dynamic_Programming_camp/aman-parganiha.png",
   },
   {
     name: "Technology Job Simulation",
@@ -289,16 +291,14 @@ export interface Project {
   categories: ProjectCategory[];
   techStack: string[];
   results: string;
-  /** Custom cover art. Without one, the card draws a themed cover. */
-  image?: string;
   github?: string;
   demo?: string;
   /** A paper or written report, shown as a "Paper" button. */
   paper?: string;
   /** Route of an in-depth case study on this site, e.g. "/work/<slug>". */
   caseStudy?: string;
-  /** Shown in the "Selected work" strip on the home page (three slots). */
-  featured?: boolean;
+  /** The number that sums the project up. Projects with one are the home page's "Selected work". */
+  headline?: { value: string; label: string };
 }
 
 // Display order. Ids are stable (the command palette deep-links /projects?p=<id>),
@@ -307,6 +307,7 @@ export const projects: Project[] = [
   {
     id: "20",
     title: "Real-Time Mould Tracking for Robotic Skimming",
+    headline: { value: "2.6 mm", label: "median position error" },
     description:
       "Computer vision system that finds and tracks moulds on a moving casting-line conveyor and triggers robotic skimming. It replaced a physical sensor and runs live in production.",
     longDescription:
@@ -324,13 +325,12 @@ export const projects: Project[] = [
     ],
     results:
       "0 missed detections on the test sets, 2.6 mm median position error and 0.8° angle error at 12 FPS, and 109 pytest and Playwright tests. The camera trigger replaced the line's physical sensor and runs live in production.",
-    image: "/thumbs/mould-vision.svg",
     caseStudy: "/work/mould-tracking-vision",
-    featured: true,
   },
   {
     id: "13",
     title: "LiveJEPA: Selective Decoding for Streaming Video Captioning",
+    headline: { value: "2.5×", label: "fewer decodes on EgoExo4D keysteps" },
     description:
       "M.Tech thesis (in progress): rebuilds VL-JEPA's selective decoding from released models and stress-tests whether deciding when to caption really saves work.",
     longDescription:
@@ -346,14 +346,13 @@ export const projects: Project[] = [
     ],
     results:
       "Selective decoding saved decodes on clean, redundant streams (about 1.6× fewer on COIN steps and 2.5× on EgoExo4D keysteps) but not on dense ones. Against a fair pooled baseline, the gain on predicted streams came from averaging, not timing, so I replaced an earlier 9.9× headline with the corrected result. Predictor cosine rose from 0.667 to 0.846 with 9× more training clips.",
-    image: "/thumbs/livejepa.svg",
-    github: "https://github.com/amanparganiha/livejepa",
+    // Add `github` back once the livejepa repository is public (it returns 404 to visitors).
     caseStudy: "/work/livejepa",
-    featured: true,
   },
   {
     id: "12",
     title: "SayShip: Prompt-to-App Generation Platform",
+    headline: { value: "77", label: "automated tests that run without an API key" },
     description:
       "Describe an app in plain English: SayShip plans it, streams the code file by file, and runs it in a sandboxed live preview with its own database-backed API.",
     longDescription:
@@ -372,12 +371,11 @@ export const projects: Project[] = [
     results:
       "Covered by 67 Vitest/supertest and 10 Playwright end-to-end tests in GitHub Actions CI; a mock LLM provider lets the product and the full test suite run deterministically with no API key.",
     github: "https://github.com/amanparganiha/SayShip",
-    demo: "https://say-ship--parganiha.replit.app",
-    featured: true,
   },
   {
     id: "21",
     title: "CTR Opportunity Scoring: Which Pages to Fix First",
+    headline: { value: "135", label: "weak picks removed from the top 1,000" },
     description:
       "FlyRank AI internship capstone: finds search pages that get fewer clicks than their Google position should earn and routes each one to an action, tested on a sealed, pre-registered month.",
     longDescription:
@@ -526,6 +524,7 @@ export const projects: Project[] = [
   {
     id: "10",
     title: "Air Canvas: Real-Time Hand-Tracking Drawing",
+    headline: { value: "21", label: "hand points tracked in every frame" },
     description:
       "Draw in the air with your finger: real-time hand tracking that runs entirely in the browser, with no backend.",
     longDescription:
@@ -534,7 +533,6 @@ export const projects: Project[] = [
     techStack: ["TypeScript", "React", "MediaPipe", "WebGL", "Canvas API", "Computer Vision"],
     results:
       "Runs in real time entirely in the browser with no server. Try it live, no install required.",
-    image: "/thumbs/air-canvas.svg",
     demo: "/projects/air-canvas",
   },
   {
@@ -748,7 +746,7 @@ export const contributions: Contribution[] = [
     url: "https://github.com/matplotlib/matplotlib/pull/31422",
     title: "Improve legend loc and bbox_to_anchor documentation (#26620)",
     description:
-      "Clarified the legend positioning docs for `loc` and `bbox_to_anchor`, resolving issue #26620. Reviewed and approved by core maintainer timhoffm, merged, and shipped in v3.11.0.",
+      "Clarified the legend positioning docs for loc and bbox_to_anchor, resolving issue #26620. Reviewed and approved by core maintainer timhoffm, merged, and shipped in v3.11.0.",
     status: "merged",
   },
   {

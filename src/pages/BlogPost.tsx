@@ -1,38 +1,21 @@
-import { Link, useParams } from "react-router-dom";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import { ArrowLeft, Clock } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import FadeIn from "@/components/FadeIn";
+import { useParams } from "react-router-dom";
+import Article from "@/components/Article";
+import PostList from "@/components/PostList";
 import Seo from "@/components/Seo";
-import { getPostBySlug, formatDate } from "@/lib/posts";
+import { formatDate, getAllPosts, getPostBySlug } from "@/lib/posts";
+import NotFound from "./NotFound";
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? getPostBySlug(slug) : undefined;
+  if (!post) return <NotFound />;
 
-  if (!post) {
-    return (
-      <div className="py-16 md:py-24">
-        <Seo title="Post not found" description="This blog post could not be found." />
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <h1 className="text-2xl font-bold mb-4">Post not found</h1>
-          <p className="text-muted-foreground mb-8">
-            The post you're looking for doesn't exist or may have been moved.
-          </p>
-          <Button asChild variant="outline">
-            <Link to="/blogs">
-              <ArrowLeft size={16} className="mr-1" /> Back to Blog
-            </Link>
-          </Button>
-        </div>
-      </div>
-    );
-  }
+  const others = getAllPosts()
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 2);
 
   return (
-    <div className="py-16 md:py-24">
+    <>
       <Seo
         title={post.title}
         description={post.excerpt}
@@ -45,44 +28,31 @@ const BlogPost = () => {
           description: post.excerpt,
           datePublished: post.date,
           url: `https://amanparganiha.github.io/blogs/${post.slug}`,
-          author: {
-            "@type": "Person",
-            name: "Aman Parganiha",
-            url: "https://amanparganiha.github.io/",
-          },
+          author: { "@type": "Person", name: "Aman Parganiha", url: "https://amanparganiha.github.io/" },
         }}
       />
-      <div className="mx-auto max-w-3xl px-6">
-        <Button asChild variant="ghost" size="sm" className="mb-8">
-          <Link to="/blogs">
-            <ArrowLeft size={16} className="mr-1" /> Back to Blog
-          </Link>
-        </Button>
-
-        <FadeIn>
-          <div className="flex flex-wrap gap-2 mb-4">
-            {post.tags.map((tag) => (
-              <Badge key={tag} variant="secondary">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">{post.title}</h1>
-          <div className="flex items-center gap-4 text-sm text-muted-foreground mb-10">
-            <span>{formatDate(post.date, { year: "numeric", month: "long", day: "numeric" })}</span>
-            <span className="flex items-center gap-1">
-              <Clock size={14} /> {post.readTime}
-            </span>
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={0.1}>
-          <article className="prose prose-neutral dark:prose-invert max-w-none">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.body}</ReactMarkdown>
-          </article>
-        </FadeIn>
+      <header className="wrap pt-12 lg:pt-20">
+        <h1 className="t-page max-w-[20ch]">{post.title}</h1>
+        <p className="t-lede mt-7 max-w-[56ch] text-ink">{post.excerpt}</p>
+        <p className="mt-6 text-ink-2">
+          <time dateTime={post.date}>
+            {formatDate(post.date, { year: "numeric", month: "long", day: "numeric" })}
+          </time>{" "}
+          · {post.readTime} read · {post.tags.join(", ")}
+        </p>
+      </header>
+      <div className="py-14 lg:py-20">
+        <Article body={post.body} />
       </div>
-    </div>
+      {others.length > 0 && (
+        <section className="no-print border-t py-16 lg:py-20">
+          <div className="wrap">
+            <h2 className="t-section mb-8">Read next</h2>
+            <PostList posts={others} />
+          </div>
+        </section>
+      )}
+    </>
   );
 };
 
