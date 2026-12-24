@@ -4,6 +4,8 @@ summary: "My FlyRank AI internship capstone: ranking search pages that get fewer
 role: "Machine Learning Intern, FlyRank AI"
 period: "Jul–Dec 2026"
 order: 3
+cover: "/figures/ctr-queues"
+coverCaption: "June 2026, the sealed test month. The playbook keeps almost all of the rule's clicks and none of its weak picks."
 stack: [Python, scikit-learn, DuckDB, Pandas, Jupyter, Matplotlib]
 metrics:
   - value: "0.764"
@@ -57,8 +59,6 @@ The model, thresholds, routing and hypotheses all went into a pre-registration f
 | Weak picks in the top 1,000 | 135 | 2 | 0 |
 
 The base rate in June was 0.608. The model ranked the whole list better (client-bootstrap AUC gain +0.037 [+0.027, +0.053]) but tied the rule at the top of the queue, which is where an editor actually starts. All four pre-registered hypotheses passed.
-
-![June 2026, top 1,000 pages of each queue: click shortfall (rule 50,880, model 18,980, playbook 47,789) and weak picks (rule 135, model 2, playbook 0)](/work/ctr-opportunity-scoring/queues.png)
 
 ## Routing beats raw ranking
 

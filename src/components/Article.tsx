@@ -2,6 +2,7 @@ import { Children, isValidElement, useEffect, useState, type ReactElement, type 
 import { Link } from "react-router-dom";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import Media from "@/components/Media";
 import { cn } from "@/lib/utils";
 import { getHeadings, slugify } from "@/lib/markdown";
 
@@ -41,10 +42,11 @@ const components: Components = {
     const only = kids.length === 1 ? kids[0] : null;
     return only?.type === "element" && only.tagName === "img" ? <>{children}</> : <p>{children}</p>;
   },
-  img: ({ src, alt }) => (
+  // ![what it shows](address "caption"); the address can be a drawn figure.
+  img: ({ src = "", alt = "", title }) => (
     <figure className="not-prose my-10">
-      <img src={src} alt={alt ?? ""} loading="lazy" className="w-full rounded-panel bg-white p-4 sm:p-6" />
-      {alt && <figcaption className="t-small mt-3 max-w-[60ch] text-ink-2">{alt}</figcaption>}
+      <Media src={src} alt={alt} sizes="(min-width: 1024px) 59rem, 100vw" />
+      <figcaption className="t-small mt-3 max-w-[60ch] text-ink-2">{title ?? alt}</figcaption>
     </figure>
   ),
   table: ({ children }) => (

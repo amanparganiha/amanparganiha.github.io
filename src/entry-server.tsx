@@ -29,7 +29,7 @@ export async function render(path: string): Promise<{ html: string; head: string
 
 /** Every page of the site, with the title drawn on its link preview. */
 export const pages: { path: string; title: string; kind: string }[] = [
-  { path: "/", title: personalInfo.name, kind: "I build AI systems that ship" },
+  { path: "/", title: personalInfo.name, kind: personalInfo.title },
   { path: "/projects", title: "Projects", kind: "AI, ML and backend work" },
   { path: "/projects/air-canvas", title: "Draw in the air", kind: "Live hand-tracking demo" },
   { path: "/resume", title: "Resume", kind: personalInfo.title },

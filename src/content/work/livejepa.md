@@ -4,6 +4,8 @@ summary: "My M.Tech thesis rebuilds VL-JEPA's selective decoding for streaming v
 role: "M.Tech thesis, IIIT Naya Raipur"
 period: "2026, in progress"
 order: 2
+cover: "/figures/livejepa-loop"
+coverCaption: "The four parts of the pipeline. Only the last one is expensive, so the third decides when it is worth running."
 stack: [Python, PyTorch, V-JEPA 2, SONAR, FastAPI, OpenCV]
 metrics:
   - value: "≈2.5×"
@@ -37,7 +39,7 @@ The evaluation is the core of the thesis. I compared four decoding schedules: ad
 - **On dense streams it doesn't.** On the paper's own benchmark (EgoExo4D atomic descriptions, 218 takes) an event arrives every couple of seconds, leaving nothing to segment, and uniform decoding wins at all 8 rates.
 - **On the predicted stream, the gain is averaging.** Adaptive beat single-point uniform at 7 of 8 rates, but a uniform baseline given the same pooling tied it at 6 of 8, with one significant win each way.
 
-![Time-aligned CIDEr-D against decoding rate on 40 held-out EgoExo4D takes (predicted stream): adaptive and pooled uniform sit together, well above single-point uniform](/work/livejepa/quality-vs-rate.png)
+![Caption quality against decoding rate for the three schedules](/figures/livejepa-quality "Time-aligned CIDEr-D on 40 held-out EgoExo4D takes, predicted stream. Adaptive and pooled uniform sit together, above single-point uniform.")
 
 ## The result I had to take back
 

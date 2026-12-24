@@ -45,12 +45,12 @@ const Navbar = ({ onSearch }: { onSearch: () => void }) => {
 
   return (
     <header className={cn("no-print sticky top-0 z-40 text-ink", onWall ? "dark" : "bg-ground")}>
-      <nav aria-label="Main" className="wrap flex h-[var(--header)] items-center justify-between gap-6">
-        <Link to="/" className="text-[1.25rem] font-bold leading-none tracking-[-0.03em]" aria-current={pathname === "/" ? "page" : undefined}>
+      <nav aria-label="Main" className="wrap flex h-[var(--header)] items-center justify-between gap-3">
+        <Link to="/" className="whitespace-nowrap text-[clamp(1.0625rem,5.6vw,1.25rem)] font-bold leading-none tracking-[-0.03em]" aria-current={pathname === "/" ? "page" : undefined}>
           {personalInfo.name}
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="-mr-3 hidden items-center gap-1 lg:flex">
           <ul className="flex items-center">
             {navItems.map((item) => (
               <li key={item.path}>
@@ -79,7 +79,7 @@ const Navbar = ({ onSearch }: { onSearch: () => void }) => {
           <ThemeToggle />
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="-mr-3 flex items-center gap-1 lg:hidden">
           <button
             type="button"
             onClick={onSearch}

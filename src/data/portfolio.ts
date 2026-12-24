@@ -2,15 +2,14 @@ export const personalInfo = {
   name: "Aman Parganiha",
   title: "AI & Software Engineer",
   tagline: "AI & Software Engineer: production computer vision, LLM systems and ML research.",
-  status: "Robotics Programming Intern @ Janyu Tech",
   heroSub:
-    "I'm an AI & Software Engineer, and I build systems that ship. One runs 24/7 on an aluminium casting line. I also build LLM apps and research prototypes, end to end.",
+    "I build computer vision and LLM systems and take them through to production. At Janyu Tech I built the vision system that drives automated skimming on a live aluminium casting line.",
   photo: "/profile-480.webp",
   email: "aman.parganiha.16@gmail.com",
   location: "India",
   about: [
-    "I'm an M.Tech CSE (AI/ML) student at IIIT Naya Raipur and a Robotics Programming Intern at Janyu Tech. There I built and deployed a real-time computer vision system that tracks moulds on an aluminium casting line and drives automated skimming; it replaced a physical sensor and runs live in production.",
-    "I also build LLM applications end to end (RAG pipelines, agentic workflows, prompt-to-app generation), and my M.Tech thesis, LiveJEPA, rebuilds and stress-tests selective decoding for streaming video captioning. I care about evaluations that hold up and software that keeps running.",
+    "I'm a Robotics Programming Intern at Janyu Tech and an M.Tech student in Computer Science (AI/ML) at IIIT Naya Raipur. At Janyu Tech I took a computer vision system from an empty dataset to a live production line, where it replaced a physical sensor.",
+    "I also build LLM applications end to end, from retrieval pipelines to multi-agent code generation. My thesis, LiveJEPA, rebuilds a streaming video-captioning method and tests its central claim against fair baselines. I care about evaluations that hold up and software that keeps running.",
   ],
   availability:
     "I'm currently available for freelance work, consulting, and full-time roles in AI/ML.",
@@ -43,11 +42,10 @@ export const experiences: Experience[] = [
     description:
       "Built and deployed a real-time computer vision system on a client's aluminium casting line that detects, localizes and tracks moulds on a moving conveyor to drive automated skimming. It replaced a physical sensor and runs live in production.",
     highlights: [
-      "Built the dataset from scratch (live capture, near-duplicate filtering, 600+ hand-labelled frames across lighting conditions) and trained a YOLO11s-pose keypoint model: 0 missed detections, 2.6 mm median position error and 0.8° angle error at 12 FPS. Chose checkpoints with a custom centre-error metric, because mAP50 (0.995) missed 10 px keypoint shifts.",
-      "Productionized the model for 24/7 use: homography pixel-to-mm calibration with drift checks, preflight checks with model SHA-256 verification, supervised auto-restart, health states and regression tests, with results streamed to the client's control system over EtherNet/IP.",
-      "Built a full-stack monitoring dashboard (FastAPI, SQLite, React/TypeScript) with live detections, production analytics and a secure admin panel (TOTP 2FA, audit logs), covered by 109 pytest and Playwright E2E tests.",
-      "Deployed on site with the client's engineering teams: diagnosed field failures (camera drop-outs, frame-rate contention, calibration faults) and analysed 195 production cycles to uncover a counting bug.",
-      "Also built backend services for MyFactory OS, the company's manufacturing execution system: PostgreSQL schema, REST API and Docker Compose packaging.",
+      "Curated the training data from live capture with near-duplicate removal (600+ hand-labelled frames across lighting conditions) and trained a YOLO11s-pose keypoint model in PyTorch: 0 missed detections, about 2.6 mm median position error and real-time inference at 12 FPS.",
+      "Designed a custom evaluation metric (centre error) for model selection, because mAP50 (0.995) missed 10 px shifts.",
+      "Productionized the model for 24/7 operation: model verification (SHA-256 checks before every start), homography calibration with OpenCV and automatic calibration drift detection, supervised auto-restart, health states and regression tests.",
+      "Built a model monitoring dashboard (FastAPI, React) for live detections and completion rates, and led production failure analysis on site (camera drop-outs, frame-rate contention, calibration faults). Analysed 195 production cycles to find a counting bug.",
     ],
     caseStudy: "/work/mould-tracking-vision",
   },
@@ -57,17 +55,15 @@ export const experiences: Experience[] = [
     location: "Remote",
     period: "Jul 2026 – Dec 2026",
     description:
-      "Applied ML internship on search ranking and content discoverability, working with pseudonymized Google Search Console data from FlyRank's 79M-row warehouse, queried with DuckDB.",
+      "Built and tested a model that finds the search pages earning fewer clicks than their Google position should, and turned its predictions into a queue of actions for editors.",
     highlights: [
-      "Built the pipeline end to end: problem framing, a data contract, labelling and leakage checks, including a planted leak that proves the harness catches one.",
-      "Compared a frozen rule-based baseline with Logistic Regression, a decision tree, Random Forests and Gradient Boosting under client-grouped cross-validation.",
-      "Pre-registered a sealed test month: the Random Forest lifted ROC AUC from 0.727 to 0.764, and the routed action playbook kept 94% of the rule's at-stake clicks while removing all 135 weak picks from the top 1,000.",
+      "Built the ML pipeline on anonymized Google Search Console data (45.8K pages, 34 clients, via DuckDB), with a leakage-safe time split (features from days 1 to 15, label from days 16 to 31) and leakage audits.",
+      "Selected a Random Forest over Logistic Regression, a decision tree and Gradient Boosting with 5-fold GroupKFold cross-validation by client. On a pre-registered, run-once test month (50.9K pages, 44 clients) it beat the rule baseline on ROC AUC: 0.764 vs 0.727, bootstrap 95% CI +0.027 to +0.053.",
+      "Turned predictions into a routed action playbook that kept 94% of the baseline's at-stake clicks while removing all 135 weak picks from the top 1,000, with retraining triggers for calibration drift.",
     ],
     caseStudy: "/work/ctr-opportunity-scoring",
   },
 ];
-
-
 
 export interface Education {
   degree: string;
@@ -78,16 +74,16 @@ export interface Education {
 
 export const education: Education[] = [
   {
-    degree: "Master of Technology in Computer Science & Engineering (AI/ML)",
+    degree: "M.Tech in Computer Science and Engineering (AI/ML)",
     school: "IIIT Naya Raipur",
     period: "Aug 2025 – Aug 2027",
-    details: "CGPA: 8.0/10.0",
+    details: "CGPA 8.0/10",
   },
   {
-    degree: "Bachelor of Technology in Computer Science & Engineering",
-    school: "Shri Shankaracharya Technical Campus Bhilai",
+    degree: "B.Tech in Computer Science and Engineering",
+    school: "Shri Shankaracharya Technical Campus, Bhilai",
     period: "Aug 2019 – Aug 2023",
-    details: "CGPA: 8.22/10.0",
+    details: "CGPA 8.22/10",
   },
   {
     degree: "Higher Secondary (Class 12th), Science (Mathematics)",
@@ -101,94 +97,75 @@ export const education: Education[] = [
 export const skillCategories = [
   {
     category: "Languages",
-    skills: ["Python", "C++", "TypeScript", "SQL"],
+    skills: ["Python", "C++", "SQL", "TypeScript", "JavaScript"],
   },
   {
-    category: "ML & Deep Learning",
+    category: "Computer vision",
+    skills: [
+      "Ultralytics YOLO (Object Detection, Pose Estimation)",
+      "OpenCV",
+      "Real-Time Inference",
+      "Object Tracking",
+      "Camera Calibration",
+    ],
+  },
+  {
+    category: "Machine learning",
     skills: [
       "PyTorch",
       "Scikit-learn",
       "Transformers",
       "Diffusion Models",
       "Vision-Language Models",
-      "NLP",
-      "Model Evaluation & Benchmarking",
+      "Reinforcement Learning (PPO, A2C)",
+      "Gradient Boosting",
+      "NLP (NLTK, VADER)",
+      "SHAP",
+      "Model Evaluation",
+      "Cross-Validation",
     ],
   },
   {
-    category: "Computer Vision",
+    category: "LLMs and generative AI",
     skills: [
-      "Ultralytics YOLO (Detection, Pose/Keypoints)",
-      "OpenCV",
-      "Camera Calibration & Homography",
-      "Object Tracking",
-      "Real-Time Inference",
-    ],
-  },
-  {
-    category: "LLMs & Generative AI",
-    skills: [
-      "RAG Pipelines",
+      "RAG",
+      "AI Agents",
+      "Agentic Workflows",
       "LlamaIndex",
       "LangChain",
       "OpenAI API (Structured Outputs, Streaming)",
       "Prompt Engineering",
       "Embeddings",
       "Vector Databases (Qdrant)",
-      "Agentic Workflows",
     ],
   },
   {
-    category: "Backend & MLOps",
+    category: "MLOps, data and backend",
     skills: [
       "FastAPI",
-      "Node/Express",
-      "REST API Design",
-      "Server-Sent Events",
-      "SQLAlchemy",
-      "Alembic",
-      "Drizzle ORM",
-      "PostgreSQL",
-      "SQLite",
-      "React",
-      "Vite",
-      "JWT/TOTP Auth",
-      "pytest",
+      "Docker",
       "Docker Compose",
-      "AWS (EC2)",
-      "MinIO/S3",
-      "Inngest",
-      "Git/GitHub",
-      "GitHub Actions CI",
-    ],
-  },
-  {
-    category: "Data & Practices",
-    skills: [
+      "AWS (EC2, S3)",
+      "GitHub Actions",
+      "CI/CD",
+      "Model Monitoring",
       "Pandas",
       "NumPy",
       "DuckDB",
       "ETL Pipelines",
-      "Dataset Curation",
       "Feature Engineering",
-      "SQL/NoSQL",
-      "Unit & E2E Testing (Vitest, Playwright)",
-      "Code Review",
-      "System Design",
+      "PostgreSQL",
+      "SQLite",
+      "REST APIs",
+      "Inngest",
+      "Git",
     ],
   },
   {
-    category: "Core Computer Science",
-    skills: [
-      "DSA",
-      "Operating Systems",
-      "DBMS",
-      "Computer Networks",
-      "OOP",
-    ],
+    category: "Web and testing",
+    skills: ["React", "Node.js", "Express", "Drizzle ORM", "Server-Sent Events", "pytest", "Vitest", "Playwright"],
   },
 ];
-
 
 export interface Achievement {
   title: string;
@@ -200,7 +177,7 @@ export const achievements: Achievement[] = [
   {
     title: "GATE CSE: Top 7.8%",
     detail:
-      "Ranked in the top 7.8% of 210,000 candidates nationwide, securing M.Tech (AI/ML) admission at IIIT Naya Raipur.",
+      "Ranked in the top 7.8% of about 210,000 candidates nationwide, securing M.Tech (AI/ML) admission at IIIT Naya Raipur.",
   },
   {
     title: "200+ LeetCode problems solved",
@@ -297,19 +274,32 @@ export interface Project {
   paper?: string;
   /** Route of an in-depth case study on this site, e.g. "/work/<slug>". */
   caseStudy?: string;
-  /** The number that sums the project up. Projects with one are the home page's "Selected work". */
-  headline?: { value: string; label: string };
+  /** Shown above the title on cards: what kind of work it was. */
+  context?: string;
+  /** The result in one plain sentence, for cards. */
+  outcome?: string;
+  /** Picture: a drawn figure ("/figures/<name>", see components/figures) or a
+      file in public/ with its size ("/work/x.webp#1600x1000"). */
+  cover?: string;
+  /** What the picture shows. Figures describe themselves. */
+  coverAlt?: string;
 }
+
+/** The home page's "Selected work", in order. The first one gets the wide card. */
+export const featuredProjects = ["20", "21", "13", "12", "1", "14"];
 
 // Display order. Ids are stable (the command palette deep-links /projects?p=<id>),
 // so new projects take the next free id wherever they sit in the list.
 export const projects: Project[] = [
   {
     id: "20",
-    title: "Real-Time Mould Tracking for Robotic Skimming",
-    headline: { value: "2.6 mm", label: "median position error" },
+    title: "Mould Tracking: Real-Time Vision for Robotic Skimming",
+    context: "Client work, Janyu Tech",
     description:
-      "Computer vision system that finds and tracks moulds on a moving casting-line conveyor and triggers robotic skimming. It replaced a physical sensor and runs live in production.",
+      "Finds and tracks every mould on a moving casting-line conveyor, and tells the skimming robots when each one arrives and exactly where it sits.",
+    outcome:
+      "Live in production in place of a physical sensor, with 0\u00a0missed detections on the test sets and a 2.6\u00a0mm median position error.",
+    cover: "/figures/mould-pipeline",
     longDescription:
       "Client work at Janyu Tech on an aluminium casting line. A YOLO11s-pose model finds the four corners of every mould in each camera frame, tracking follows each mould along the conveyor, a homography calibration turns pixels into millimetres, and a camera trigger tells the robots when and where to skim. I built the dataset from scratch, chose checkpoints with a custom centre-error metric, hardened the software for 24/7 use, and built the monitoring dashboard and admin panel the plant uses.",
     categories: ["Computer Vision", "Backend & Systems"],
@@ -330,9 +320,12 @@ export const projects: Project[] = [
   {
     id: "13",
     title: "LiveJEPA: Selective Decoding for Streaming Video Captioning",
-    headline: { value: "2.5×", label: "fewer decodes on EgoExo4D keysteps" },
+    context: "M.Tech thesis, in progress",
     description:
-      "M.Tech thesis (in progress): rebuilds VL-JEPA's selective decoding from released models and stress-tests whether deciding when to caption really saves work.",
+      "Rebuilds VL-JEPA's selective decoding from released models, then tests whether deciding when to caption really saves work.",
+    outcome:
+      "About 2.5× fewer decodes on clean streams, but no clear edge over a fair pooled baseline on predicted ones. I report both.",
+    cover: "/figures/livejepa-quality",
     longDescription:
       "VL-JEPA has no public code or weights, so I rebuilt its streaming pipeline from released parts: a frozen V-JEPA 2 video encoder, a 29.9M-parameter predictor I trained to map video into SONAR's sentence space, and a selective-decoding layer that runs the 1.37B-parameter text decoder only when the meaning of the stream shifts. I then tested the idea against fair baselines with paired significance tests. A FastAPI web demo captions a video file or a webcam live, and every number in the repo comes with the command that reproduces it.",
     categories: ["Computer Vision", "Research"],
@@ -351,10 +344,13 @@ export const projects: Project[] = [
   },
   {
     id: "12",
-    title: "SayShip: Prompt-to-App Generation Platform",
-    headline: { value: "77", label: "automated tests that run without an API key" },
+    title: "SayShip: Multi-Agent Prompt-to-App Generator",
+    context: "LLM agents",
     description:
-      "Describe an app in plain English: SayShip plans it, streams the code file by file, and runs it in a sandboxed live preview with its own database-backed API.",
+      "Describe an app in plain English. SayShip plans it, writes the code file by file and runs it in a sandboxed preview with its own database.",
+    outcome: "Build and runtime errors go back to a model to repair, and 77 automated tests run on a mock LLM.",
+    cover: "/work/sayship/editor.webp#1600x1000",
+    coverAlt: "The SayShip editor: the plan on the left, generated code in the middle, and the finished task board app running below it",
     longDescription:
       "A platform that turns a plain-English prompt into a running full-stack app. A planner agent writes a structured plan with OpenAI Structured Outputs, a writer agent streams each file over Server-Sent Events, an esbuild check blocks broken builds, and a repair pass feeds the compiler's file:line errors back to the model; runtime errors from the preview go to a fixer agent automatically. Untrusted generated code runs in an opaque-origin sandbox (an iframe without allow-same-origin, plus a CSP sandbox header) with a capability-keyed CRUD API per app, isolating it from platform sessions and data. Every generation is an immutable version, an atomic database lease allows one run per project, and apps can be published to a public URL, exported as a ZIP, or pushed to GitHub.",
     categories: ["Generative AI", "Backend & Systems"],
@@ -371,13 +367,17 @@ export const projects: Project[] = [
     results:
       "Covered by 67 Vitest/supertest and 10 Playwright end-to-end tests in GitHub Actions CI; a mock LLM provider lets the product and the full test suite run deterministically with no API key.",
     github: "https://github.com/amanparganiha/SayShip",
+    caseStudy: "/work/sayship",
   },
   {
     id: "21",
     title: "CTR Opportunity Scoring: Which Pages to Fix First",
-    headline: { value: "135", label: "weak picks removed from the top 1,000" },
+    context: "Internship capstone, FlyRank AI",
     description:
-      "FlyRank AI internship capstone: finds search pages that get fewer clicks than their Google position should earn and routes each one to an action, tested on a sealed, pre-registered month.",
+      "Finds the search pages that earn fewer clicks than their Google position should, and gives each one an action.",
+    outcome:
+      "On a sealed, pre-registered test month, the playbook kept 94% of the baseline's at-stake clicks and removed all 135 weak picks.",
+    cover: "/figures/ctr-queues",
     longDescription:
       "Using pseudonymized Google Search Console data, I built one row per page per half-month: features from days 1 to 15, and a label from the rest of the month (CTR below the median for the page's position tier). A transparent rule, frozen before any model existed, was compared with a Random Forest on the same three inputs, chosen by client-grouped cross-validation. Everything was then frozen in a pre-registration file and run once on a sealed month. Leakage guards are asserted in the notebooks, including a planted leak that must push AUC to 1.0. The output is a routed action playbook (rewrite the title, improve ranking first, verify measurement, or monitor), framed as decision support, not a causal claim.",
     categories: ["Data Science", "Research"],
@@ -397,11 +397,14 @@ export const projects: Project[] = [
   },
   {
     id: "1",
-    title: "Event-Driven RAG Agent for Document Ingestion & Q&A",
+    title: "Event-Driven RAG Agent: Document Ingestion and Q&A",
+    context: "Retrieval-augmented generation",
     description:
-      "Event-driven RAG system that ingests multi-page PDFs asynchronously and answers questions with grounded, cited responses.",
+      "Ingests multi-page PDFs in the background and answers questions from the text it retrieves, naming its sources.",
+    outcome: "Ingestion is durable: when a step fails, only that step runs again, not the whole document.",
+    cover: "/figures/rag-events",
     longDescription:
-      "An event-driven RAG system with a FastAPI backend, a Streamlit chat UI, and Qdrant running in Docker. Ingestion is durable and fault-tolerant: Inngest runs parse → embed → store as steps that retry independently, over LlamaIndex chunking, OpenAI embeddings, and a Qdrant vector store. Chunking and embedding strategies stay swappable, and answers come back grounded in the retrieved context, with citations.",
+      "An event-driven RAG system with a FastAPI backend, a Streamlit chat UI, and Qdrant running in Docker. Ingestion is durable: Inngest runs it as separate steps that retry on their own, over LlamaIndex chunking, OpenAI embeddings and a Qdrant vector store. Chunking and embeddings are swappable, and answers come back grounded in the retrieved text, with their sources.",
     categories: ["Generative AI", "NLP", "Backend & Systems"],
     techStack: [
       "Python",
@@ -414,17 +417,19 @@ export const projects: Project[] = [
       "Streamlit",
     ],
     results:
-      "Durable ingestion: parse, embed, and store steps retry independently, and every answer is grounded in retrieved, cited context.",
+      "Durable ingestion: steps retry on their own, re-uploading a file never duplicates it, and every answer is grounded in retrieved text with its sources.",
     github: "https://github.com/amanparganiha/Event-Driven-RAG-Agent",
-    demo: "https://event-driven-rag-agent.streamlit.app/",
+    caseStudy: "/work/event-driven-rag",
+    // The hosted demo is asleep and doesn't wake up. Once it runs again:
+    // demo: "https://event-driven-rag-agent.streamlit.app/",
   },
   {
     id: "2",
     title: "Multimodal Credit Risk Analysis using SEC XBRL & NLP",
     description:
-      "End-to-end pipeline that turns 41M raw SEC XBRL records into a curated credit-risk dataset combining financial and NLP features.",
+      "ETL pipeline that turns 41M+ raw SEC XBRL records into a credit-risk dataset of about 35,000 companies, with a benchmark of four models.",
     longDescription:
-      "An end-to-end pipeline that turns 41M raw SEC XBRL records (2022–2024) into a curated dataset of 35,000 companies with 47 features: 34 financial ratios and 13 NLP-derived sentiment features (NLTK/VADER). Random Forest, Gradient Boosting, Logistic Regression, and SVM are compared on binary and multi-class credit-rating tasks, with per-feature-set evaluation and leakage checks.",
+      "An end-to-end pipeline that turns 41M+ raw SEC XBRL records (2022–2024) into a dataset of about 35,000 companies with 47 engineered features: 34 financial and 13 from NLP (NLTK/VADER). Random Forest, Gradient Boosting, Logistic Regression, and SVM are compared on binary and multi-class credit-rating tasks, with per-feature-set evaluation and leakage checks.",
     categories: ["Data Science", "NLP"],
     techStack: [
       "Python",
@@ -436,13 +441,18 @@ export const projects: Project[] = [
     results:
       "Reached 97.9% binary / 93.8% multi-class accuracy on financial features; per-feature-set evaluation and leakage checks exposed an inflated multimodal result, which was discarded.",
     github: "https://github.com/amanparganiha/FDA-10-Multimodal-Credit-Risk-Analysis",
-    demo: "https://multimodal-credit-risk-analysis.streamlit.app/",
+    // The hosted demo is asleep and doesn't wake up. Once it runs again:
+    // demo: "https://multimodal-credit-risk-analysis.streamlit.app/",
   },
   {
     id: "14",
     title: "DDPM from Scratch: Denoising Diffusion in PyTorch",
+    context: "Generative models",
     description:
-      "A Denoising Diffusion Probabilistic Model reimplemented from the paper, without any diffusion libraries.",
+      "The diffusion paper reimplemented in PyTorch without any diffusion library: noise schedule, UNet, training objective and sampler.",
+    outcome: "A 1.6M-parameter model turns pure noise into recognizable clothes after about 45 minutes of training.",
+    cover: "/work/ddpm-from-scratch/samples.webp#240x150",
+    coverAlt: "Forty generated Fashion-MNIST images after 30 epochs: shirts, trousers, bags, shoes and dresses",
     longDescription:
       "A from-scratch implementation of DDPM (Ho et al., 2020) in PyTorch. The noise schedule, closed-form forward diffusion, noise-prediction (ε) training objective, and ancestral sampling loop are all written directly, along with a UNet denoiser that uses sinusoidal timestep embeddings and self-attention at low resolutions. Samples are drawn from an exponential moving average of the weights.",
     categories: ["Generative AI", "Computer Vision", "Research"],
@@ -456,12 +466,13 @@ export const projects: Project[] = [
     results:
       "On Fashion-MNIST, the 1.6M-parameter UNet generates recognizable samples after 30 epochs (about 45 minutes on an NVIDIA T1000), each from pure noise through the full 1000-step reverse process.",
     github: "https://github.com/amanparganiha/ddpm-from-scratch",
+    caseStudy: "/work/ddpm-from-scratch",
   },
   {
     id: "3",
     title: "GreenCloudRL: Meta-RL for Energy-Efficient Cloud Scheduling",
     description:
-      "Hierarchical meta-RL scheduler with SHAP explainability that cut energy use by 14% on real Google and Alibaba cluster traces.",
+      "Hierarchical reinforcement-learning scheduler for data centres, with SHAP explanations for its decisions.",
     longDescription:
       "A research framework that combines Hierarchical Reinforcement Learning (A2C + PPO), Meta-Learning (Reptile), and SHAP explainability to produce adaptive, interpretable, and energy-efficient cloud scheduling policies. Trained and evaluated on real Google and Alibaba cluster traces. A manuscript on this work has been submitted.",
     categories: ["Reinforcement Learning", "Research"],
@@ -474,14 +485,18 @@ export const projects: Project[] = [
       "SHAP",
     ],
     results:
-      "Achieved a 14% energy reduction on Google and Alibaba cluster traces, with SHAP explanations for the scheduling decisions.",
+      "The hierarchical agent used about 14% less energy than a single-level RL agent on Google and Alibaba cluster traces, with SHAP explanations for its scheduling decisions.",
     github: "https://github.com/amanparganiha/GreenCloudRL",
   },
   {
     id: "15",
     title: "Keyway: AI-Personalized Password-Manager Onboarding",
+    context: "LLM product",
     description:
-      "Cross-device onboarding assistant that builds a personalized setup plan and syncs progress between web and iPhone in real time.",
+      "An onboarding assistant that builds a setup plan for each user and keeps it in sync between the web and iPhone.",
+    outcome: "The model can only choose from a fixed catalog of steps, and a rule-based planner takes over whenever it fails.",
+    cover: "/work/keyway/plan.webp#1280x800",
+    coverAlt: "A Keyway setup plan of eight steps, with a nudge that offers help on a failed password import",
     longDescription:
       "An AI-personalized onboarding assistant for a password manager. OpenAI structured outputs pick, order, and rewrite setup steps from a fixed catalog based on the user's role, tools, and security comfort, and a rule-based planner takes over when there's no consent, no key, a timeout, or bad output. Progress syncs between the Next.js web app and a native SwiftUI iPhone app in real time (Server-Sent Events over Redis pub/sub). Friction detection turns errors and stalls into just-in-time guides, and a help assistant answers from help articles, with passwords and secrets redacted before anything reaches the model. A team-admin flow adds bulk invites and an onboarding funnel with activation metrics.",
     categories: ["Generative AI", "Backend & Systems"],
@@ -498,6 +513,7 @@ export const projects: Project[] = [
     results:
       "Tested at every layer: Vitest unit and integration tests against real Postgres and Redis, Playwright end-to-end journeys, and XCTest for the iOS app on a macOS CI runner.",
     github: "https://github.com/amanparganiha/keyway",
+    caseStudy: "/work/keyway",
   },
   {
     id: "16",
@@ -524,7 +540,6 @@ export const projects: Project[] = [
   {
     id: "10",
     title: "Air Canvas: Real-Time Hand-Tracking Drawing",
-    headline: { value: "21", label: "hand points tracked in every frame" },
     description:
       "Draw in the air with your finger: real-time hand tracking that runs entirely in the browser, with no backend.",
     longDescription:
@@ -556,7 +571,9 @@ export const projects: Project[] = [
   },
   {
     id: "18",
-    title: "Intelligent Electricity Demand Forecasting",
+    title: "Electricity Demand Forecasting",
+    cover: "/projects/electricity-demand.webp#1600x557",
+    coverAlt: "The dashboard's forecast load curve for one day: total demand and its split across three feeders",
     description:
       "Day-ahead load forecasts for every 10-minute block across three 132 kV grid feeders, served through a FastAPI control-room dashboard.",
     longDescription:
@@ -579,8 +596,10 @@ export const projects: Project[] = [
   {
     id: "19",
     title: "Carbon Emissions Reporting Platform (GHG Protocol)",
+    cover: "/projects/ghg.webp#1280x800",
+    coverAlt: "The emissions dashboard on its sample data: totals by scope, a year-over-year chart and a breakdown by source",
     description:
-      "Tracks and calculates Scope 1 & 2 greenhouse-gas emissions with versioned emission factors and an ESG analytics dashboard.",
+      "Tracks and calculates Scope\u00a01\u00a0&\u00a02 greenhouse-gas emissions with versioned emission factors and an ESG analytics dashboard.",
     longDescription:
       "A containerized prototype for tracking, calculating, and visualizing an organization's greenhouse-gas emissions under the GHG Protocol, modelled on an integrated steel plant. Emission factors are versioned, and the calculation engine picks the factor whose validity window contains each activity's date, so restated prior years stay historically accurate; manual overrides are written to a full audit log. Analytics endpoints power an ESG dashboard with year-over-year totals by scope, emission intensity, source hotspots, and monthly trends. Built for the Exascale Deeptech & AI Data Science Developer Intern assignment.",
     categories: ["Backend & Systems", "Data Science"],
@@ -712,6 +731,8 @@ export const projects: Project[] = [
   {
     id: "11",
     title: "Role Prep Roadmaps: Learning Tracker",
+    cover: "/projects/roadmaps.webp#1280x800",
+    coverAlt: "The AI/ML Engineer track in the roadmap tracker",
     description:
       "Zero-dependency web app for tracking structured learning roadmaps, with curated AI/ML career tracks and interview resources.",
     longDescription:
@@ -731,6 +752,7 @@ export const githubUsername = "amanparganiha";
 
 export interface Contribution {
   repo: string; // "owner/repo"
+  name: string; // how the project spells its name
   url: string; // link to the merged PR (or the repo)
   title: string; // what the contribution was
   description: string; // a short note on what you did / why it mattered
@@ -743,6 +765,7 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   {
     repo: "matplotlib/matplotlib",
+    name: "matplotlib",
     url: "https://github.com/matplotlib/matplotlib/pull/31422",
     title: "Improve legend loc and bbox_to_anchor documentation (#26620)",
     description:
@@ -751,6 +774,7 @@ export const contributions: Contribution[] = [
   },
   {
     repo: "jupyterlab/jupyterlab",
+    name: "JupyterLab",
     url: "https://github.com/jupyterlab/jupyterlab/pull/18610",
     title: "Remove explicit timeouts in terminal Playwright tests",
     description:
@@ -759,6 +783,7 @@ export const contributions: Contribution[] = [
   },
   {
     repo: "jupyterlab/jupyterlab",
+    name: "JupyterLab",
     url: "https://github.com/jupyterlab/jupyterlab/pull/18668",
     title: "Add documentation about the Metadata Editor (Advanced Tools interface)",
     description:

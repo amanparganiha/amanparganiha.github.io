@@ -1,9 +1,10 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Article from "@/components/Article";
 import ContactBand from "@/components/ContactBand";
+import Media from "@/components/Media";
 import Seo from "@/components/Seo";
-import { Button } from "@/components/ui/button";
+import Title from "@/components/Title";
 import { caseStudyPath, getAllCaseStudies, getCaseStudyBySlug } from "@/lib/caseStudies";
 import NotFound from "./NotFound";
 
@@ -34,36 +35,59 @@ const CaseStudy = () => {
         }}
       />
 
-      <header className="wrap pt-12 lg:pt-20">
-        <h1 className="t-page max-w-[20ch]">{study.title}</h1>
-        <p className="t-lede mt-7 max-w-[56ch] text-ink">{study.summary}</p>
-        <p className="mt-6 text-ink-2">
-          {[study.role, study.period, `${study.readTime} read`].filter(Boolean).join(" · ")}
-        </p>
-        {study.links.length > 0 && (
-          <div className="mt-7 flex flex-wrap gap-2.5">
-            {study.links.map((l) => (
-              <Button key={l.href} asChild size="sm" variant="quiet">
-                <a href={l.href} target="_blank" rel="noopener noreferrer">
-                  {l.label} <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </Button>
-            ))}
+      <header className="wrap pt-10 lg:pt-16">
+        <Link to="/projects" className="link inline-flex items-center gap-1.5 font-semibold">
+          <ArrowLeft size={17} aria-hidden="true" /> All projects
+        </Link>
+        <div className="mt-7 grid gap-x-16 gap-y-9 lg:mt-9 lg:grid-cols-[minmax(0,1fr)_16rem]">
+          <div>
+            <h1 className="t-page max-w-[21ch]">
+              <Title>{study.title}</Title>
+            </h1>
+            <p className="t-lede mt-6 max-w-[56ch] text-ink">{study.summary}</p>
           </div>
+          <dl className="grid grid-cols-2 content-start gap-x-8 gap-y-5 text-balance sm:grid-cols-3 lg:grid-cols-1 lg:pt-3">
+            <div>
+              <dt className="t-small text-ink-2">Role</dt>
+              <dd className="font-medium">{study.role}</dd>
+            </div>
+            <div>
+              <dt className="t-small text-ink-2">When</dt>
+              <dd className="font-medium">{study.period}</dd>
+            </div>
+            {study.links.length > 0 && (
+              <div>
+                <dt className="t-small text-ink-2">Links</dt>
+                {study.links.map((l) => (
+                  <dd key={l.href} className="font-medium">
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1">
+                      {l.label} <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  </dd>
+                ))}
+              </div>
+            )}
+          </dl>
+        </div>
+        {study.cover && (
+          <figure className="mt-12 lg:mt-14">
+            <Media src={study.cover} alt={study.coverAlt} sizes="(min-width: 1344px) 77rem, 100vw" />
+            {study.coverCaption && <figcaption className="t-small mt-3 max-w-[70ch] text-ink-2">{study.coverCaption}</figcaption>}
+          </figure>
         )}
         {study.metrics.length > 0 && (
-          <dl className="mt-12 grid gap-8 border-y-2 border-ink py-9 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
+          <dl className="mt-10 grid gap-x-10 gap-y-6 border-t pt-7 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
             {study.metrics.map((m) => (
-              <div key={m.label} className="flex flex-col-reverse justify-end gap-2.5">
-                <dt className="t-small max-w-[28ch] text-ink-2">{m.label}</dt>
-                <dd className="num text-[clamp(2.5rem,4.2vw,3.75rem)] leading-none tracking-[-0.05em]">{m.value}</dd>
+              <div key={m.label} className="flex flex-col-reverse justify-end gap-1.5">
+                <dt className="t-small max-w-[30ch] text-ink-2">{m.label}</dt>
+                <dd className="num text-[1.625rem] leading-tight">{m.value}</dd>
               </div>
             ))}
           </dl>
         )}
       </header>
 
-      <div className="py-14 lg:py-20">
+      <div className="pt-16 lg:pt-24">
         <Article body={study.body} />
         {study.stack.length > 0 && (
           <div className="wrap mt-14 grid gap-x-16 lg:grid-cols-[14rem_minmax(0,1fr)]">
@@ -75,20 +99,17 @@ const CaseStudy = () => {
       </div>
 
       {next !== study && (
-        <Link
-          to={caseStudyPath(next.slug)}
-          className="no-print group block bg-surface"
-        >
-          <span className="wrap flex items-center justify-between gap-8 py-12 lg:py-16">
+        <nav aria-label="Next case study" className="no-print wrap mt-16 lg:mt-24">
+          <Link to={caseStudyPath(next.slug)} className="card group flex items-center justify-between gap-8 border-y py-9 lg:py-11">
             <span>
-              <span className="block font-medium text-ink-2">Next case study</span>
-              <span className="num mt-3 block max-w-[24ch] text-balance text-[clamp(1.6rem,3.2vw,2.75rem)] leading-[1.06] tracking-[-0.04em]">
-                {next.title}
+              <span className="block text-ink-2">Next case study</span>
+              <span className="num t-section row-title mt-2 block text-balance">
+                <Title>{next.title}</Title>
               </span>
             </span>
-            <ArrowRight className="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:translate-x-2 lg:h-14 lg:w-14" strokeWidth={2.25} aria-hidden="true" />
-          </span>
-        </Link>
+            <ArrowRight className="h-7 w-7 shrink-0 transition-transform duration-200 group-hover:translate-x-1.5" aria-hidden="true" />
+          </Link>
+        </nav>
       )}
       <ContactBand />
     </>

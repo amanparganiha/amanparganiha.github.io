@@ -33,8 +33,14 @@ Blog posts are markdown files in **`src/content/posts/`** — drop in a new `.md
 file with frontmatter and it is published automatically on the next push. See
 [`src/content/posts/README.md`](src/content/posts/README.md) for the format.
 
-Case studies are markdown files in **`src/content/work/`**, and the photo on the
-home page is **`public/portrait.webp`**.
+Case studies are markdown files in **`src/content/work/`**. A picture is written
+with its size, `/work/<slug>/shot.webp#1600x1000`, with an 800 px wide
+`shot-800.webp` next to it. Diagrams and charts are drawn in
+**`src/components/figures/`** and used the same way, as `/figures/<name>`.
+
+The home page shows the projects listed in `featuredProjects`. Its photo is
+**`public/portrait.webp`** (Aman, cut out) over **`public/wall.webp`** (the wall
+behind him).
 
 Colours, type and spacing live in **`src/index.css`** and
 **`tailwind.config.ts`**. A new page goes in **`src/routes.ts`**, plus the list in

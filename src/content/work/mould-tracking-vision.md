@@ -4,6 +4,8 @@ summary: "A computer vision system that tells the skimming robots when each moul
 role: "Robotics Programming Intern, Janyu Tech"
 period: "Oct–Nov 2026"
 order: 1
+cover: "/figures/mould-pipeline"
+coverCaption: "From the camera to the robots. The monitoring dashboard sits off to the side, and never writes to the line's control system."
 stack: [Python, PyTorch, Ultralytics YOLO11-pose, OpenCV, FastAPI, SQLite, React, TypeScript, Playwright, EtherNet/IP]
 metrics:
   - value: "0"
@@ -23,8 +25,6 @@ metrics:
 Molten aluminium is poured into moulds that ride a moving conveyor, and industrial robots skim the dross (the oxide layer) off each one. To do that, the robots need two answers: **when** a mould has arrived, and **where exactly** it sits across the conveyor, including its angle. The line answered the first question with a physical distance sensor.
 
 My job was to replace that sensor with a camera and deliver both answers, from the camera image all the way to trusted values in the line's control system, plus a monitoring website for the plant. The robot and PLC programs belong to other engineers, so my software writes only an agreed set of values and never changes their programs.
-
-![The pipeline from camera to robot, with the monitoring dashboard off the control path](/work/mould-tracking-vision/pipeline.svg)
 
 ## Data and model
 

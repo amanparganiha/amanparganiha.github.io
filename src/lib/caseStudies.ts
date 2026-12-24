@@ -24,6 +24,10 @@ export interface CaseStudy {
   stack: string[];
   metrics: CaseStudyMetric[];
   links: CaseStudyLink[];
+  /** The picture under the title, written as in components/Media. */
+  cover?: string;
+  coverAlt?: string;
+  coverCaption?: string;
   readTime: string;
   body: string;
 }
@@ -37,6 +41,9 @@ interface FrontmatterAttributes {
   stack?: string[];
   metrics?: { value?: string | number; label?: string }[];
   links?: { label?: string; href?: string }[];
+  cover?: string;
+  coverAlt?: string;
+  coverCaption?: string;
 }
 
 const modules = import.meta.glob<MarkdownFile<FrontmatterAttributes>>("../content/work/*.md", {
@@ -65,6 +72,9 @@ const caseStudies: CaseStudy[] = Object.entries(modules)
         label: l.label ?? "",
         href: l.href ?? "",
       })),
+      cover: attributes.cover,
+      coverAlt: attributes.coverAlt,
+      coverCaption: attributes.coverCaption,
       readTime: computeReadTime(body),
       body,
     };

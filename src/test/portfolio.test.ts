@@ -5,13 +5,17 @@ import {
   contributions,
   education,
   experiences,
+  featuredProjects,
   personalInfo,
   projectCategories,
   projects,
   skillCategories,
 } from "@/data/portfolio";
+import { figures } from "@/components/figures";
 import { caseStudyPath, getAllCaseStudies } from "@/lib/caseStudies";
+import { parseImage } from "@/lib/images";
 import { getAllPosts } from "@/lib/posts";
+import { projectsById } from "@/lib/projects";
 
 describe("projects data", () => {
   it("uses unique ids (the command palette deep-links /projects?p=<id>)", () => {
@@ -32,13 +36,17 @@ describe("projects data", () => {
     }
   });
 
-  it("gives every home page project a headline number and somewhere to go", () => {
-    const selected = projects.filter((p) => p.headline);
-    expect(selected.length).toBeGreaterThanOrEqual(4);
-    for (const p of selected) {
-      expect(p.headline!.value).toMatch(/\d/);
-      expect(p.headline!.label).not.toBe("");
-      expect(p.caseStudy ?? p.demo ?? p.github, `${p.title} needs a link`).toBeTruthy();
+  it("finds every project listed for the home page", () => {
+    expect(projectsById(featuredProjects).map((p) => p.id)).toEqual(featuredProjects);
+  });
+
+  // The home page and the Projects page both show these as cards.
+  it("gives every card its text and picture", () => {
+    const cards = projects.filter((p) => p.caseStudy || featuredProjects.includes(p.id));
+    for (const p of cards) {
+      expect(p.context, `${p.title} needs a context`).toBeTruthy();
+      expect(p.outcome, `${p.title} needs an outcome`).toBeTruthy();
+      expect(p.cover, `${p.title} needs a cover`).toBeTruthy();
     }
   });
 });
@@ -69,6 +77,36 @@ describe("case studies", () => {
         expect(m.value).not.toBe("");
         expect(m.label).not.toBe("");
       }
+    }
+  });
+});
+
+describe("pictures", () => {
+  const files = new Set(
+    Object.keys(import.meta.glob("/public/**/*.{webp,png,jpg,svg}")).map((path) => path.replace("/public", "")),
+  );
+  const inMarkdown = (body: string) => [...body.matchAll(/!\[([^\]]*)\]\((\S+?)[\s)]/g)].map(([, alt, src]) => ({ src, alt }));
+  const pictures = [
+    ...projects.map((p) => ({ src: p.cover, alt: p.coverAlt })),
+    ...getAllCaseStudies().flatMap((s) => [{ src: s.cover, alt: s.coverAlt }, ...inMarkdown(s.body)]),
+    ...getAllPosts().flatMap((p) => inMarkdown(p.body)),
+  ].filter((p): p is { src: string; alt: string | undefined } => !!p.src);
+  const drawn = pictures.filter((p) => p.src.startsWith("/figures/"));
+  const shot = pictures.filter((p) => !p.src.startsWith("/figures/"));
+
+  it("draws every figure it refers to", () => {
+    expect(drawn.length).toBeGreaterThan(0);
+    for (const { src } of drawn) expect(Object.keys(figures)).toContain(src);
+  });
+
+  it("has a file, a size, a small copy and alt text for every other picture", () => {
+    expect(shot.length).toBeGreaterThan(0);
+    for (const { src: address, alt } of shot) {
+      const { src, width, srcSet } = parseImage(address);
+      expect(width, `${address} needs its size, like "#1600x1000"`).toBeGreaterThan(0);
+      expect(files).toContain(src);
+      for (const entry of srcSet?.split(", ") ?? []) expect(files).toContain(entry.split(" ")[0]);
+      expect(alt, `${address} needs alt text`).toBeTruthy();
     }
   });
 });

@@ -9,7 +9,7 @@ const PostList = ({ posts, level = 3 }: { posts: PostMeta[]; level?: 2 | 3 }) =>
         <li key={post.slug}>
           <Link
             to={`/blogs/${post.slug}`}
-            className="grid gap-x-12 gap-y-3 py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
+            className="grid gap-x-8 gap-y-3 py-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
           >
             <Heading className="t-item row-title max-w-[24ch]">{post.title}</Heading>
             <div>

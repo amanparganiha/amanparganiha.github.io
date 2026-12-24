@@ -10,10 +10,10 @@ const Merged = () => (
           href={c.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="grid gap-x-12 gap-y-3 py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
+          className="grid gap-x-8 gap-y-3 py-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
         >
           <span>
-            <span className="num t-item row-title block">{c.repo.split("/")[1]}</span>
+            <span className="num t-item row-title block">{c.name}</span>
             <span className="t-small mt-2 inline-flex items-center gap-1.5 font-semibold capitalize">
               <GitMerge size={16} aria-hidden="true" /> {c.status}
             </span>

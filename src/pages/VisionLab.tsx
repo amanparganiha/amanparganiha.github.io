@@ -607,7 +607,7 @@ const VisionLab = () => {
         )}
 
         {!running && (
-          <div className="absolute inset-0 grid place-items-center p-6">
+          <div className="absolute inset-0 grid place-items-center p-3 sm:p-6">
             <div className="max-w-[26rem] text-center" role={status === "error" ? "alert" : "status"}>
               {status === "loading" ? (
                 <>
@@ -630,17 +630,17 @@ const VisionLab = () => {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3">
-        <label className="flex items-center gap-3 font-medium">
+        <label className="flex w-full max-w-[18.5rem] items-center gap-3 font-medium">
           Brush
           <input
             type="range"
-            className="range !w-44"
+            className="range min-w-0 flex-1"
             min={2}
             max={28}
             value={brushSize}
             onChange={(e) => setBrushSize(Number(e.target.value))}
           />
-          <span className="w-12 tabular-nums">{brushSize} px</span>
+          <span className="w-12 shrink-0 tabular-nums">{brushSize} px</span>
         </label>
         <label className="flex min-h-[2.75rem] items-center gap-2.5 font-medium">
           <input
