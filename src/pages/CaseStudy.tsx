@@ -51,6 +51,12 @@ const CaseStudy = () => {
               <dt className="t-small text-ink-2">Role</dt>
               <dd className="font-medium">{study.role}</dd>
             </div>
+            {study.client && (
+              <div>
+                <dt className="t-small text-ink-2">Client</dt>
+                <dd className="text-balance font-medium">{study.client}</dd>
+              </div>
+            )}
             <div>
               <dt className="t-small text-ink-2">When</dt>
               <dd className="font-medium">{study.period}</dd>

@@ -2,6 +2,7 @@
 title: "Real-time mould tracking on an aluminium casting line"
 summary: "A computer vision system that tells the skimming robots when each mould arrives and exactly where it sits. It replaced a physical sensor and runs live in production."
 role: "Robotics Programming Intern, Janyu Tech"
+client: "Hindalco (Aditya\u00a0Birla Group)"
 period: "Oct–Nov 2026"
 order: 1
 cover: "/figures/mould-pipeline"
@@ -18,7 +19,7 @@ metrics:
     label: "backend tests (pytest), plus Playwright E2E"
 ---
 
-*Client work. The code is private and the client isn't named; every number below comes from the deployed system, its test sets and its test suite.*
+*Client work for Hindalco, part of the Aditya Birla Group. The code is private; every number below comes from the deployed system, its test sets and its test suite.*
 
 ## The problem
 

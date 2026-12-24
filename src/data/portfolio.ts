@@ -40,7 +40,7 @@ export const experiences: Experience[] = [
     location: "Mumbai, Maharashtra",
     period: "Aug 2026 – Present",
     description:
-      "Built and deployed a real-time computer vision system on a client's aluminium casting line that detects, localizes and tracks moulds on a moving conveyor to drive automated skimming. It replaced a physical sensor and runs live in production.",
+      "Built and deployed a real-time computer vision system on a client's aluminium casting line (Hindalco, Aditya Birla Group) that detects, localizes and tracks moulds on a moving conveyor to drive automated skimming. It replaced a physical sensor and runs live in production.",
     highlights: [
       "Curated the training data from live capture with near-duplicate removal (600+ hand-labelled frames across lighting conditions) and trained a YOLO11s-pose keypoint model in PyTorch: 0 missed detections, about 2.6 mm median position error and real-time inference at 12 FPS.",
       "Designed a custom evaluation metric (centre error) for model selection, because mAP50 (0.995) missed 10 px shifts.",
@@ -294,14 +294,14 @@ export const projects: Project[] = [
   {
     id: "20",
     title: "Mould Tracking: Real-Time Vision for Robotic Skimming",
-    context: "Client work, Janyu Tech",
+    context: "Janyu Tech, for Hindalco (Aditya\u00a0Birla\u00a0Group)",
     description:
       "Finds and tracks every mould on a moving casting-line conveyor, and tells the skimming robots when each one arrives and exactly where it sits.",
     outcome:
       "Live in production in place of a physical sensor, with 0\u00a0missed detections on the test sets and a 2.6\u00a0mm median position error.",
     cover: "/figures/mould-pipeline",
     longDescription:
-      "Client work at Janyu Tech on an aluminium casting line. A YOLO11s-pose model finds the four corners of every mould in each camera frame, tracking follows each mould along the conveyor, a homography calibration turns pixels into millimetres, and a camera trigger tells the robots when and where to skim. I built the dataset from scratch, chose checkpoints with a custom centre-error metric, hardened the software for 24/7 use, and built the monitoring dashboard and admin panel the plant uses.",
+      "Client work at Janyu Tech on an aluminium casting line at Hindalco (Aditya Birla Group). A YOLO11s-pose model finds the four corners of every mould in each camera frame, tracking follows each mould along the conveyor, a homography calibration turns pixels into millimetres, and a camera trigger tells the robots when and where to skim. I built the dataset from scratch, chose checkpoints with a custom centre-error metric, hardened the software for 24/7 use, and built the monitoring dashboard and admin panel the plant uses.",
     categories: ["Computer Vision", "Backend & Systems"],
     techStack: [
       "Python",

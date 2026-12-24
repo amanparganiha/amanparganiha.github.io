@@ -162,11 +162,11 @@ describe("site copy", () => {
     expect(lines).toEqual([]);
   });
 
-  it("never names the confidential client", () => {
-    // Hashes of the client's names, so the names themselves never appear in
-    // this public repo, not even in a test.
+  it("never says where the client's plant is", () => {
+    // A hash of the place, so its name never appears in this public repo,
+    // not even in a test.
     expect(fnv1a("janyu")).toBe("10dc1160"); // the hash itself still works
-    const banned = new Set(["4a44aa87", "9d32cff4"]);
+    const banned = new Set(["9d32cff4"]);
     const words = repoText.toLowerCase().match(/[a-z]+/g) ?? [];
     const hits = words.filter((word) => banned.has(fnv1a(word)));
     expect(hits).toEqual([]);

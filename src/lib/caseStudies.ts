@@ -18,6 +18,8 @@ export interface CaseStudy {
   title: string;
   summary: string;
   role: string;
+  /** Who the work was for, when it was client work. */
+  client?: string;
   period: string;
   /** Position in lists; lower comes first. */
   order: number;
@@ -36,6 +38,7 @@ interface FrontmatterAttributes {
   title?: string;
   summary?: string;
   role?: string;
+  client?: string;
   period?: string;
   order?: number;
   stack?: string[];
@@ -60,6 +63,7 @@ const caseStudies: CaseStudy[] = Object.entries(modules)
       title: attributes.title ?? slug,
       summary: attributes.summary ?? "",
       role: attributes.role ?? "",
+      client: attributes.client,
       period: attributes.period ?? "",
       order: attributes.order ?? 99,
       stack: attributes.stack ?? [],
