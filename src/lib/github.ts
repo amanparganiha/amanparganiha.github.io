@@ -35,12 +35,12 @@ async function getJson<T>(url: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-/** Most recently pushed non-fork repositories. */
+/** Most recently pushed repositories, without forks and the profile README's own. */
 export async function fetchRecentRepos(limit = 6): Promise<Repo[]> {
   const repos = await getJson<Repo[]>(
     `${API}/users/${githubUsername}/repos?sort=pushed&per_page=30`
   );
-  return repos.filter((r) => !r.fork).slice(0, limit);
+  return repos.filter((r) => !r.fork && r.name !== githubUsername).slice(0, limit);
 }
 
 /** All pull requests authored by the user across GitHub, most recently updated first. */
