@@ -1,10 +1,11 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { reopen } from "@/lib/reopen";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
 // Search pulls in cmdk and the dialog code, so it loads on first use.
-const CommandPalette = lazy(() => import("./CommandPalette"));
+const CommandPalette = lazy(() => import("./CommandPalette").catch(reopen));
 
 declare global {
   interface Window {

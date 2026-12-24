@@ -1,5 +1,6 @@
 import { createElement, lazy, useState, type ComponentType } from "react";
 import { matchPath } from "react-router-dom";
+import { reopen } from "@/lib/reopen";
 import Index from "@/pages/Index";
 
 type Load = () => Promise<{ default: ComponentType }>;
@@ -16,7 +17,15 @@ function split(load: Load) {
       loaded = module.default;
       return module;
     });
-  const Lazy = lazy(preload);
+  // For links clicked inside the site. By now the address is the new page's, so
+  // if its code can't be loaded, reopening shows that page. Browsers keep the
+  // scroll position when they reload, so go to the top first.
+  const Lazy = lazy(() =>
+    preload().catch(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return reopen();
+    }),
+  );
   const Page = () => {
     // Held in state so a mounted page never swaps type (and remounts).
     const [Component] = useState<ComponentType>(() => loaded ?? Lazy);
