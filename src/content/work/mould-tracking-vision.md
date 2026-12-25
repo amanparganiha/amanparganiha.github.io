@@ -1,7 +1,7 @@
 ---
 title: "Real-time mould tracking on an aluminium casting line"
 summary: "A computer vision system that tells the skimming robots when each mould arrives and exactly where it sits. It replaced a physical sensor and runs live in production."
-role: "Robotics Programming Intern, Janyu Tech"
+role: "Software Engineer Intern, Janyu Tech"
 client: "Hindalco (Aditya\u00a0Birla Group)"
 period: "Oct–Nov 2026"
 order: 1

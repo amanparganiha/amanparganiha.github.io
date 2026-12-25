@@ -8,7 +8,7 @@ export const personalInfo = {
   email: "aman.parganiha.16@gmail.com",
   location: "India",
   about: [
-    "I'm a Robotics Programming Intern at Janyu Tech and an M.Tech student in Computer Science (AI/ML) at IIIT Naya Raipur. At Janyu Tech I took a computer vision system from an empty dataset to a live production line, where it replaced a physical sensor.",
+    "I'm a Software Engineer Intern at Janyu Tech and an M.Tech student in Computer Science (AI/ML) at IIIT Naya Raipur. At Janyu Tech I took a computer vision system from an empty dataset to a live production line, where it replaced a physical sensor.",
     "I also build LLM applications end to end, from retrieval pipelines to multi-agent code generation. My thesis, LiveJEPA, rebuilds a streaming video-captioning method and tests its central claim against fair baselines. I care about evaluations that hold up and software that keeps running.",
   ],
   availability:
@@ -35,7 +35,7 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    role: "Robotics Programming Intern",
+    role: "Software Engineer Intern",
     company: "Janyu Tech",
     location: "Mumbai, Maharashtra",
     period: "Aug 2026 – Present",
